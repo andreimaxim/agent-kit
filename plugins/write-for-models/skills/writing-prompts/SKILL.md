@@ -1,6 +1,6 @@
 ---
 name: writing-prompts
-description: "Writes and revises instructions for an agent, including repository instruction files (CLAUDE.md, AGENTS.md), skill bodies, subagent system prompts, and subagent briefs. Applies when drafting, editing, or reviewing these instructions."
+description: "Writes and revises instructions for an agent, including repository instruction files, skill bodies, subagent system prompts, and subagent briefs. Applies when drafting, editing, or reviewing these instructions."
 ---
 
 # Writing model instructions

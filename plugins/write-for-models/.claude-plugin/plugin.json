@@ -1,6 +1,6 @@
 {
   "name": "write-for-models",
-  "version": "0.2.9",
+  "version": "0.2.10",
   "description": "Write and revise skills, system prompts, and other model instructions",
   "author": {
     "name": "Andrei Maxim",
@@ -8,5 +8,5 @@
   },
   "repository": "https://github.com/andreimaxim/claude-plugins",
   "license": "MIT",
-  "keywords": ["skills", "prompts", "instructions", "claude-md"]
+  "keywords": ["skills", "prompts", "instructions", "agents"]
 }
