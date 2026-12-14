@@ -1,8 +1,7 @@
 {
   "name": "write-for-models",
-  "version": "0.2.8",
+  "version": "0.2.9",
   "description": "Write and revise skills, system prompts, and other model instructions",
-  "icon": "./.claude-plugin/icon.png",
   "author": {
     "name": "Andrei Maxim",
     "url": "https://github.com/andreimaxim"

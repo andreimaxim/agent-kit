@@ -1,8 +1,7 @@
 {
   "name": "plan-and-build",
-  "version": "0.14.3",
+  "version": "0.14.4",
   "description": "Shape a raw idea into a bounded plan, then implement it",
-  "icon": "./.claude-plugin/icon.png",
   "author": {
     "name": "Andrei Maxim",
     "url": "https://github.com/andreimaxim"
