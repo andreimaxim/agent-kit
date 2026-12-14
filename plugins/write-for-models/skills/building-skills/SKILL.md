@@ -64,7 +64,7 @@ skill-name/
 ├── scripts/
 │   └── validate.py
 └── assets/
-    └── icon.png
+    └── logo.png
 ```
 
 Say in `SKILL.md` when to read or run each file, and write each path relative to the skill's

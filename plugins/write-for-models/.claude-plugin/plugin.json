@@ -1,6 +1,6 @@
 {
   "name": "write-for-models",
-  "version": "0.2.6",
+  "version": "0.2.7",
   "description": "Write and revise skills, system prompts, and other model instructions",
   "icon": "./.claude-plugin/icon.png",
   "author": {
