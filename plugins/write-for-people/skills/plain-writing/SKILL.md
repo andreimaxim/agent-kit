@@ -194,9 +194,9 @@ read, from standalone messages to full documents and interfaces.
     in essays.
     Source notes: The Okta System Log exporter was rereading whole hours, so a
     retry could write the same event twice. We changed it to wait on the
-    response reset header; all six acceptance tests in `dotnet test` pass.
-    Before: The exporter now waits on the reset header, and `dotnet test` is
-    green.
+    response reset header; all six acceptance tests pass.
+    Before: The exporter now waits on the reset header, and all six acceptance
+    tests are green.
     After: The Okta System Log exporter was rereading whole hours, so a retry
     could write the same event twice. It now waits using the response reset
     header, and the six acceptance tests pass.
@@ -321,12 +321,12 @@ comparable items rather than ordinary prose paragraphs:
     comparable list items instead of mixing wrapper prefixes ("The issue
     reports...", "The page reports...") and direct actions.
     Before:
-    - The issue reports that `ollama show` writes an unparseable Modelfile when
-      a value contains triple quotes.
+    - The issue reports that the Modelfile exporter writes an unparseable file
+      when a value contains triple quotes.
     - The page reports an error reading GGUF metadata for a large MoE model.
     - Pressing Ctrl+C during multiline input leaves the REPL in multiline mode.
     After:
-    - `ollama show` writes an unparseable Modelfile when a value contains
+    - The Modelfile exporter writes an unparseable file when a value contains
       triple quotes.
     - Reading GGUF metadata for a large MoE model returns an error.
     - Pressing Ctrl+C during multiline input leaves the REPL in multiline mode.
