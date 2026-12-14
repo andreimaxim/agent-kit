@@ -20,6 +20,11 @@
       "name": "write-for-models",
       "source": "./plugins/write-for-models",
       "description": "Write and revise skills, system prompts, and other model instructions"
+    },
+    {
+      "name": "measure-and-improve",
+      "source": "./plugins/measure-and-improve",
+      "description": "Build evals that find where an AI system falls short and show whether changes help"
     }
   ]
 }

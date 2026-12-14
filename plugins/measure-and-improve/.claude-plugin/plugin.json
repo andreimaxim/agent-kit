@@ -1,0 +1,11 @@
+{
+  "name": "measure-and-improve",
+  "version": "0.1.11",
+  "description": "Build evals that find where an AI system falls short and show whether changes help",
+  "author": {
+    "name": "Andrei Maxim",
+    "url": "https://github.com/andreimaxim"
+  },
+  "repository": "https://github.com/andreimaxim/claude-plugins",
+  "license": "MIT"
+}

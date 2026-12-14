@@ -1,6 +1,6 @@
 # claude-plugins
 
-Plugins that help software engineers work in Claude Code, such as planning and building features, explaining code, and writing text for people or for models. You can install each plugin on its own.
+Claude Code plugins for planning and building features, explaining code, writing for people or models, and designing AI evals. You can install each plugin on its own.
 
 ## Plugins
 
@@ -9,6 +9,7 @@ Plugins that help software engineers work in Claude Code, such as planning and b
 | [plan-and-build](plugins/plan-and-build) | Shape a raw idea into a bounded plan, then implement it |
 | [write-for-people](plugins/write-for-people) | Explain code, choose names, and write plain prose for people to read |
 | [write-for-models](plugins/write-for-models) | Write and revise skills, system prompts, and other model instructions |
+| [measure-and-improve](plugins/measure-and-improve) | Build evals that find where an AI system falls short and show whether changes help |
 
 Each plugin's README describes its skills and subagents. Claude loads a skill when a request matches its description, and you can also invoke one directly as `/<plugin>:<skill>`.
 
