@@ -106,7 +106,7 @@ async function runSingleTurn(
       } else if (msg.type === "user") {
         turn.messages.push(Session.compactUserMessage(msg));
       } else if (msg.type === "result") {
-        turn.result = msg;
+        turn.result = Session.turnResult(turn.result, msg);
       }
     }
   } catch (err) {

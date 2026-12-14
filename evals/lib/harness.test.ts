@@ -201,6 +201,33 @@ describe("session views over native SDK messages", () => {
     assert.equal(calls[2].isError, true);
   });
 
+  it("keeps the final answer across empty background notifications", () => {
+    const progress = okResult("Waiting for four replies.");
+    const notification = { ...okResult(""), num_turns: 0 };
+    const answer = okResult("All replies reviewed.");
+    const results = [progress, notification, answer, { ...notification, total_cost_usd: 0.12 }];
+    const turn: Session.Turn = { prompt: "Review the replies", messages: [] };
+    for (const result of results) turn.result = Session.turnResult(turn.result, result);
+
+    assert.equal(Session.turnText(turn), "All replies reviewed.");
+    assert.equal(Session.totalCostUsd({ turns: [turn] }), 0.12);
+    assert.equal(turn.result?.num_turns, 1);
+  });
+
+  it("keeps errors, denials, structured output and genuine empty model replies", () => {
+    const progress = okResult("Waiting for replies.");
+    const empty = { ...okResult(""), num_turns: 0 };
+    const denial = { tool_name: "Bash", tool_use_id: "b1", tool_input: { command: "pwd" } };
+    for (const result of [
+      { ...empty, is_error: true },
+      { ...empty, permission_denials: [denial] },
+      { ...empty, structured_output: false },
+      okResult(""),
+    ]) {
+      assert.equal(Session.turnResult(progress, result), result);
+    }
+  });
+
   it("compacts oversized tool_result content and drops duplicate tool_use_result", () => {
     const msg = userToolResultMsg("t1", "x".repeat(500), { toolUseResult: { huge: true } });
     const compact = Session.compactUserMessage(msg, 50);

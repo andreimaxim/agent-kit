@@ -154,6 +154,23 @@ export function thinkingBlocks(input: Session | Turn): string[] {
   return blocks;
 }
 
+export function turnResult(previous: SDKResultMessage | undefined, next: SDKResultMessage): SDKResultMessage {
+  // A background notification can produce a result without a model turn, even after the final answer.
+  if (
+    previous &&
+    next.subtype === "success" &&
+    !next.is_error &&
+    next.num_turns === 0 &&
+    next.result === "" &&
+    next.structured_output === undefined &&
+    next.permission_denials.length === 0
+  ) {
+    // The SDK reports these totals across the whole query, including background work.
+    return { ...previous, total_cost_usd: next.total_cost_usd, modelUsage: next.modelUsage };
+  }
+  return next;
+}
+
 export function turnText(turn: Turn): string {
   if (turn.result?.subtype === "success" && turn.result.result) {
     return turn.result.result;

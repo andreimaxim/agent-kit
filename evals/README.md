@@ -43,6 +43,12 @@ Common flags:
 
 Run offline harness checks with `npm run typecheck` and `npm run test:evals`.
 
+## Sessions with background agents
+
+Read the SDK stream to the end. The parent can still be processing replies when the last subagent finishes. `queued_turn_count` counts user messages and excludes system notifications, so it can be zero while replies are pending.
+
+For a pilot that needs interactive tool approvals, pass `query` a finite async iterable that yields the user prompt once and returns. Let the SDK close the stream. Use `Session.turnResult` for each result so an empty notification after the final answer doesn't replace it.
+
 ## Methodology
 
 ### Leave-one-out control and environment parity
