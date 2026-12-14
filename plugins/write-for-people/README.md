@@ -8,13 +8,6 @@ The write-for-people plugin helps Claude Code write text that people read, such 
 - `naming-things` chooses, reviews, and upgrades names for code, docs, and domain concepts, reaching for established terms of art, maintaining a ubiquitous language (and challenging misleading conventions), coining concrete nouns or local metaphors when no term exists, and reframing unnamed problems.
 - `plain-writing` writes and revises text for standalone messages, documents, websites, and interfaces, using plain language and consistent structure.
 
-## Install
-
-```bash
-claude plugin marketplace add andreimaxim/claude-plugins
-claude plugin install write-for-people@andreimaxim
-```
-
 ## Example prompts
 
 - `/write-for-people:explaining-code Explain how a request reaches the database in this repository. Read the relevant code and show the call path.`

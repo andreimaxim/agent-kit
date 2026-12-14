@@ -224,8 +224,8 @@ read, from standalone messages to full documents and interfaces.
 
 22. **Keep the formatting plain.** Use sentence case in headings. Do not use
     bold for decoration.
-    Before: ## How To Install The Skill
-    After: ## How to install the skill
+    Before: ## How To Review Release Notes
+    After: ## How to review release notes
 
 23. **Use lists sparingly in prose.** In explanatory prose, keep a list to
     three or four points, and nest extra points if you need more. In essays,

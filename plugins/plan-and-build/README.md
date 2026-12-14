@@ -21,13 +21,6 @@ After you approve the plan, Claude carries it out one bounded scope at a time (a
 - `researcher` answers questions about dependencies and external repositories by reading their source and history.
 - `profiler` benchmarks a performance change or compares implementation options and profiles what limits performance next.
 
-## Install
-
-```bash
-claude plugin marketplace add andreimaxim/claude-plugins
-claude plugin install plan-and-build@andreimaxim
-```
-
 ## Example prompts
 
 Use the prompts in a development checkout, and supply the plan or change each prompt refers to:

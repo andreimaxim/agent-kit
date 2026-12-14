@@ -1,6 +1,6 @@
 {
   "name": "write-for-people",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "description": "Explain code, choose names, and write plain prose for people to read",
   "icon": "./.claude-plugin/icon.png",
   "author": {
