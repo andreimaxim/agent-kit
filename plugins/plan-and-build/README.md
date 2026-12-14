@@ -35,7 +35,7 @@ The plugin contains Markdown instructions and reference files. It includes no ho
 
 When you use its skills, Claude can read project files and Git history, edit code, run exploratory spikes in detached temporary git worktrees under `/tmp/claude-spike/`, and run the project's builds and tests through the tools available in your session. The proving skill can start local services and collect screenshots, recordings, logs, and timings, and the profiler can build and run before-and-after benchmarks and profilers in temporary worktrees.
 
-The researcher can clone the repositories relevant to your question, fetch their history, and read related issues, pull requests, and web documentation using your existing Git authentication and session tools. Research clones remain under `/tmp/claude-researcher/` (or `%TEMP%\claude-researcher\` on Windows) until you remove them.
+The researcher can clone the repositories relevant to your question, fetch their history, and read related issues, pull requests, and web documentation using your existing Git authentication and session tools. Research clones remain under `/tmp/claude-researcher/` (or the system temporary folder on Windows) until you remove them.
 
 The skills and subagents require explicit approval for publishing, deploying, or writing to production or shared external systems. Claude Code's permissions and your project settings still apply to every tool call.
 

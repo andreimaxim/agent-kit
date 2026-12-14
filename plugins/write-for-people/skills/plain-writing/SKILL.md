@@ -57,7 +57,7 @@ read, from standalone messages to full documents and interfaces.
    established technical terms intact and do not insert definitions absent from
    the source (see Rule 1). When drafting new text for readers who may not know
    a term, briefly define it.
-   Before: The score is a calibrated proxy for whether the property holds.
+   Before: The score is a calibrated indicator for whether the property holds.
    After: The score estimates how likely the property is to hold.
 
 6. **No puffery or empty emphasis.** Drop words that add emphasis but no
@@ -70,7 +70,7 @@ read, from standalone messages to full documents and interfaces.
 7. **Use consistent terminology.** Use one word for each concept throughout the
    artifact. If a concept is an "issue", don't also call it a "page". Merge two
    words only when the source clearly uses them for the same thing; keep
-   distinct technical or product terms separate (e.g., "snapshot" vs. "backup",
+   distinct technical or product terms separate (e.g., "checkpoint" vs. "backup",
    or "delivery" vs. "job").
    Before: Upload the document. The file is parsed, and the record is saved.
    After: Upload the document. The document is parsed and saved.
@@ -143,7 +143,7 @@ read, from standalone messages to full documents and interfaces.
     previous output, so a repeated render does no work.
 
 15. **Limit clauses and repeated examples.** In ordinary prose, a sentence may
-    have one or two related clauses. Do not pack three or more clauses into
+    have one or two related clauses. Do not cram three or more clauses into
     one prose sentence. If you need more points, use a First / Second / Third
     sequence (see Rule 13) or short bullet points in a brief. Inline examples
     can be introduced with "e.g.". Also do not stack three or more example
@@ -164,7 +164,7 @@ read, from standalone messages to full documents and interfaces.
     bypasses it.
     After: The gate runs on every merge, and it blocks changes that fail a
     regression case. A regression cannot make it to production, unless someone
-    deliberately overrides the check.
+    deliberately waives the check.
     Before: Search ranking now uses a scored model instead of heuristics. The
     change reduced p95 latency from 900 ms to 220 ms. We still need to validate
     recall on long queries.
@@ -218,7 +218,7 @@ read, from standalone messages to full documents and interfaces.
     Before: Read for the schema: the feature fires.
     After: Read for the schema. The feature fires.
 
-21. **Use straight quotes, not curly quotes.**
+21. **Use straight quotes, not typographic quotes.**
     Before: The system logs each “event” as it happens.
     After: The system logs each "event" as it happens.
 
@@ -258,16 +258,16 @@ read, from standalone messages to full documents and interfaces.
     and do not use metaphor. Describe the actual thing in literal terms. When
     summarizing or rewriting, replace the source's figures of speech with
     literal descriptions too, unless inside an exact quotation (see Rule 1).
-    Before: The feature index is like a card catalog that the optimizer can
+    Before: The feature table is like a card catalog that the optimizer can
     flip through.
-    After: The feature index is a list of named features. The optimizer can
+    After: The feature table is a list of named features. The optimizer can
     look up which feature matches a request.
 
 26. **Avoid negative parallelism.** Never use "not just X, it is Y" or "not
     only X, but Y". State what the thing is. A plain refusal or correction is
     fine, including quoting a customer's hype phrase when replacing it with a
     concrete fact.
-    Before: It is not just a parser, it is a full toolchain.
+    Before: It is not just a parser, it is a full suite.
     After: It is a parser and a formatter.
     Before: We do not describe the API as "enterprise-grade robust," because
     that phrase can mean different things.
@@ -321,22 +321,22 @@ comparable items rather than ordinary prose paragraphs:
     comparable list items instead of mixing wrapper prefixes ("The issue
     reports...", "The page reports...") and direct actions.
     Before:
-    - The issue reports that the Modelfile exporter writes an unparseable file
-      when a value contains triple quotes.
-    - The page reports an error reading GGUF metadata for a large MoE model.
-    - Pressing Ctrl+C during multiline input leaves the REPL in multiline mode.
+    - The issue reports that the export writer emits an invalid record when a
+      value contains triple quotes.
+    - The page reports an error reading header metadata for a large archive.
+    - Pressing Escape during multiline input leaves the editor in multiline mode.
     After:
-    - The Modelfile exporter writes an unparseable file when a value contains
-      triple quotes.
-    - Reading GGUF metadata for a large MoE model returns an error.
-    - Pressing Ctrl+C during multiline input leaves the REPL in multiline mode.
+    - The export writer emits an invalid record when a value contains triple
+      quotes.
+    - Reading header metadata for a large archive returns an error.
+    - Pressing Escape during multiline input leaves the editor in multiline mode.
 
 33. **Use variation only to show a meaningful difference.** For comparable
     summaries, include the same kind of detail in each item instead of adding
     an app version to one item and review languages to another.
     Before:
     - **Bugs (9 reviews):** Reports include the app freezing and finished
-      lessons not counting, mostly on version 7.146.0.
+      lessons not counting, mostly on release 7.146.
     - **Energy limits (8 reviews):** Users say they run out of energy fast and
       must wait or watch ads, including in Russian and Turkish reviews.
     After:
