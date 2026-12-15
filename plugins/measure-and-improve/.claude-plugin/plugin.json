@@ -1,7 +1,8 @@
 {
   "name": "measure-and-improve",
-  "version": "0.1.11",
+  "version": "0.1.12",
   "description": "Build evals that find where an AI system falls short and show whether changes help",
+  "icon": "./assets/icon.png",
   "author": {
     "name": "Andrei Maxim",
     "url": "https://github.com/andreimaxim"

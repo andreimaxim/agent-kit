@@ -1,7 +1,8 @@
 {
   "name": "write-for-models",
-  "version": "0.2.10",
+  "version": "0.2.11",
   "description": "Write and revise skills, system prompts, and other model instructions",
+  "icon": "./assets/icon.png",
   "author": {
     "name": "Andrei Maxim",
     "url": "https://github.com/andreimaxim"
