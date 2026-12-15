@@ -1,8 +1,8 @@
 {
   "name": "write-for-people",
-  "version": "0.3.11",
+  "version": "0.3.12",
   "description": "Explain code, choose names, and write plain prose for people to read",
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "author": {
     "name": "Andrei Maxim",
     "url": "https://github.com/andreimaxim"
