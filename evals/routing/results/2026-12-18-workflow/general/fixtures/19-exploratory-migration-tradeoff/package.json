@@ -1,0 +1,1 @@
+{"name":"reporting-api","dependencies":{"@prisma/client":"^5.20.0"},"scripts":{"test":"echo ok"}}

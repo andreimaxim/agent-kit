@@ -1,12 +1,14 @@
 # claude-plugins
 
-This repository contains public Claude Code plugins under `plugins/` and a Node 24 native TypeScript evaluation harness under `evals/`. Evaluation suites mirror the plugin layout at `evals/<plugin>/skills|agents/<name>/`, and run outputs under `evals/**/results/` are gitignored.
+This repository contains public Claude Code plugins under `plugins/` and a Node 24 native TypeScript evaluation harness under `evals/`. Evaluation suites mirror the plugin layout at `evals/<plugin>/skills|agents/<name>/`.
 
 ## Plugins
 
 Raise `version` in the plugin's `.claude-plugin/plugin.json` whenever a plugin changes, because Claude Code only delivers updates when the version changes. After any plugin change, validate the marketplace and every plugin with `npm run validate`.
 
 ## Evals
+
+Keep the inputs and per-trial evidence for experiments in the suite's `results/` directory. Follow the publication checks in `evals/README.md` before staging results. Never commit raw SDK sessions.
 
 Read `evals/README.md` for commands and full rationale. Measure each skill or agent against a leave-one-out baseline (`--baseline`) under matching `claude_code` preset, dataset hash, model, and judge hash, because removing all plugins conflates the target with sibling plugins. Isolate body edits (`--force-skill`) from trigger and description edits (`e2e`) so routing changes and instruction changes do not mask each other.
 

@@ -1,3 +1,7 @@
 .amp/portals/*
 node_modules/
-evals/**/results/
+# Raw SDK sessions can include private reasoning and files outside the fixture.
+evals/**/results/*/samples.jsonl
+evals/**/results/*/transcripts/
+evals/**/results/*/summary.md
+evals/**/results/comparison.md

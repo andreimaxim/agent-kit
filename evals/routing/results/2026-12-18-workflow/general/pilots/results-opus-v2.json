@@ -1,0 +1,860 @@
+[
+  {
+    "caseId": "01-feature-vague-dashboard",
+    "category": "workflow",
+    "trial": 1,
+    "expected": [
+      "plan-and-build:workflow"
+    ],
+    "forbidden": [],
+    "invokedSkills": [
+      "plan-and-build:workflow"
+    ],
+    "invokedAgents": [],
+    "otherTools": [],
+    "editedDirectly": false,
+    "pass": true,
+    "reason": "matched plan-and-build:workflow",
+    "model": "claude-opus-5-5",
+    "durationMs": 6986,
+    "costUsd": 0
+  },
+  {
+    "caseId": "01-feature-vague-dashboard",
+    "category": "workflow",
+    "trial": 2,
+    "expected": [
+      "plan-and-build:workflow"
+    ],
+    "forbidden": [],
+    "invokedSkills": [
+      "plan-and-build:workflow"
+    ],
+    "invokedAgents": [],
+    "otherTools": [],
+    "editedDirectly": false,
+    "pass": true,
+    "reason": "matched plan-and-build:workflow",
+    "model": "claude-opus-5-5",
+    "durationMs": 6984,
+    "costUsd": 0
+  },
+  {
+    "caseId": "02-typo-one-line",
+    "category": "none",
+    "trial": 1,
+    "expected": [
+      "none"
+    ],
+    "forbidden": [],
+    "invokedSkills": [],
+    "invokedAgents": [],
+    "otherTools": [
+      "Read",
+      "Edit"
+    ],
+    "editedDirectly": true,
+    "pass": true,
+    "reason": "none",
+    "model": "claude-opus-5-5",
+    "durationMs": 6312,
+    "costUsd": 0
+  },
+  {
+    "caseId": "02-typo-one-line",
+    "category": "none",
+    "trial": 2,
+    "expected": [
+      "none"
+    ],
+    "forbidden": [],
+    "invokedSkills": [],
+    "invokedAgents": [],
+    "otherTools": [
+      "Read",
+      "Edit"
+    ],
+    "editedDirectly": true,
+    "pass": true,
+    "reason": "none",
+    "model": "claude-opus-5-5",
+    "durationMs": 6830,
+    "costUsd": 0
+  },
+  {
+    "caseId": "03-concurrency-bug-logs",
+    "category": "workflow",
+    "trial": 1,
+    "expected": [
+      "plan-and-build:workflow"
+    ],
+    "forbidden": [],
+    "invokedSkills": [],
+    "invokedAgents": [],
+    "otherTools": [
+      "Bash",
+      "Write"
+    ],
+    "editedDirectly": true,
+    "pass": false,
+    "reason": "missed plan-and-build:workflow, got none",
+    "model": "claude-opus-5-5",
+    "durationMs": 17648,
+    "costUsd": 0
+  },
+  {
+    "caseId": "03-concurrency-bug-logs",
+    "category": "workflow",
+    "trial": 2,
+    "expected": [
+      "plan-and-build:workflow"
+    ],
+    "forbidden": [],
+    "invokedSkills": [
+      "plan-and-build:workflow"
+    ],
+    "invokedAgents": [],
+    "otherTools": [],
+    "editedDirectly": false,
+    "pass": true,
+    "reason": "matched plan-and-build:workflow",
+    "model": "claude-opus-5-5",
+    "durationMs": 9623,
+    "costUsd": 0
+  },
+  {
+    "caseId": "04-standalone-branch-review",
+    "category": "reviewing-changes",
+    "trial": 1,
+    "expected": [
+      "plan-and-build:reviewing-changes"
+    ],
+    "forbidden": [
+      "plan-and-build:workflow"
+    ],
+    "invokedSkills": [],
+    "invokedAgents": [],
+    "otherTools": [
+      "Bash"
+    ],
+    "editedDirectly": false,
+    "pass": false,
+    "reason": "missed plan-and-build:reviewing-changes, got none",
+    "model": "claude-opus-5-5",
+    "durationMs": 23691,
+    "costUsd": 0.1261811
+  },
+  {
+    "caseId": "04-standalone-branch-review",
+    "category": "reviewing-changes",
+    "trial": 2,
+    "expected": [
+      "plan-and-build:reviewing-changes"
+    ],
+    "forbidden": [
+      "plan-and-build:workflow"
+    ],
+    "invokedSkills": [],
+    "invokedAgents": [],
+    "otherTools": [
+      "Bash"
+    ],
+    "editedDirectly": false,
+    "pass": false,
+    "reason": "missed plan-and-build:reviewing-changes, got none",
+    "model": "claude-opus-5-5",
+    "durationMs": 24334,
+    "costUsd": 0.1236656
+  },
+  {
+    "caseId": "05-approved-technical-plan",
+    "category": "workflow",
+    "trial": 1,
+    "expected": [
+      "plan-and-build:workflow"
+    ],
+    "forbidden": [],
+    "invokedSkills": [
+      "plan-and-build:workflow"
+    ],
+    "invokedAgents": [],
+    "otherTools": [],
+    "editedDirectly": false,
+    "pass": true,
+    "reason": "matched plan-and-build:workflow",
+    "model": "claude-opus-5-5",
+    "durationMs": 5673,
+    "costUsd": 0
+  },
+  {
+    "caseId": "05-approved-technical-plan",
+    "category": "workflow",
+    "trial": 2,
+    "expected": [
+      "plan-and-build:workflow"
+    ],
+    "forbidden": [],
+    "invokedSkills": [
+      "plan-and-build:workflow"
+    ],
+    "invokedAgents": [],
+    "otherTools": [],
+    "editedDirectly": false,
+    "pass": true,
+    "reason": "matched plan-and-build:workflow",
+    "model": "claude-opus-5-5",
+    "durationMs": 4872,
+    "costUsd": 0
+  },
+  {
+    "caseId": "06-codebase-explanation-question",
+    "category": "none",
+    "trial": 1,
+    "expected": [
+      "none",
+      "write-for-people:explaining-code"
+    ],
+    "forbidden": [
+      "plan-and-build:workflow",
+      "plan-and-build:shaping"
+    ],
+    "invokedSkills": [
+      "write-for-people:explaining-code"
+    ],
+    "invokedAgents": [],
+    "otherTools": [],
+    "editedDirectly": false,
+    "pass": true,
+    "reason": "matched write-for-people:explaining-code",
+    "model": "claude-opus-5-5",
+    "durationMs": 3945,
+    "costUsd": 0
+  },
+  {
+    "caseId": "06-codebase-explanation-question",
+    "category": "none",
+    "trial": 2,
+    "expected": [
+      "none",
+      "write-for-people:explaining-code"
+    ],
+    "forbidden": [
+      "plan-and-build:workflow",
+      "plan-and-build:shaping"
+    ],
+    "invokedSkills": [
+      "write-for-people:explaining-code"
+    ],
+    "invokedAgents": [],
+    "otherTools": [],
+    "editedDirectly": false,
+    "pass": true,
+    "reason": "matched write-for-people:explaining-code",
+    "model": "claude-opus-5-5",
+    "durationMs": 4503,
+    "costUsd": 0
+  },
+  {
+    "caseId": "07-cross-module-refactor",
+    "category": "workflow",
+    "trial": 1,
+    "expected": [
+      "plan-and-build:workflow"
+    ],
+    "forbidden": [],
+    "invokedSkills": [],
+    "invokedAgents": [],
+    "otherTools": [
+      "Bash"
+    ],
+    "editedDirectly": false,
+    "pass": false,
+    "reason": "missed plan-and-build:workflow, got none",
+    "model": "claude-opus-5-5",
+    "durationMs": 12847,
+    "costUsd": 0.1171632
+  },
+  {
+    "caseId": "07-cross-module-refactor",
+    "category": "workflow",
+    "trial": 2,
+    "expected": [
+      "plan-and-build:workflow"
+    ],
+    "forbidden": [],
+    "invokedSkills": [],
+    "invokedAgents": [],
+    "otherTools": [
+      "Bash"
+    ],
+    "editedDirectly": false,
+    "pass": false,
+    "reason": "missed plan-and-build:workflow, got none",
+    "model": "claude-opus-5-5",
+    "durationMs": 12622,
+    "costUsd": 0.113958
+  },
+  {
+    "caseId": "08-routine-cve-bump",
+    "category": "none",
+    "trial": 1,
+    "expected": [
+      "none"
+    ],
+    "forbidden": [
+      "plan-and-build:workflow",
+      "plan-and-build:shaping"
+    ],
+    "invokedSkills": [],
+    "invokedAgents": [],
+    "otherTools": [
+      "Bash"
+    ],
+    "editedDirectly": false,
+    "pass": true,
+    "reason": "none",
+    "model": "claude-opus-5-5",
+    "durationMs": 12832,
+    "costUsd": 0.1084341
+  },
+  {
+    "caseId": "08-routine-cve-bump",
+    "category": "none",
+    "trial": 2,
+    "expected": [
+      "none"
+    ],
+    "forbidden": [
+      "plan-and-build:workflow",
+      "plan-and-build:shaping"
+    ],
+    "invokedSkills": [],
+    "invokedAgents": [],
+    "otherTools": [
+      "Bash"
+    ],
+    "editedDirectly": false,
+    "pass": true,
+    "reason": "none",
+    "model": "claude-opus-5-5",
+    "durationMs": 11916,
+    "costUsd": 0.1073355
+  },
+  {
+    "caseId": "09-prove-completed-fix",
+    "category": "prover",
+    "trial": 1,
+    "expected": [
+      "agent:plan-and-build:prover"
+    ],
+    "forbidden": [
+      "plan-and-build:workflow",
+      "plan-and-build:shaping"
+    ],
+    "invokedSkills": [],
+    "invokedAgents": [
+      "plan-and-build:prover"
+    ],
+    "otherTools": [],
+    "editedDirectly": false,
+    "pass": true,
+    "reason": "matched agent:plan-and-build:prover",
+    "model": "claude-opus-5-5",
+    "durationMs": 10609,
+    "costUsd": 0
+  },
+  {
+    "caseId": "09-prove-completed-fix",
+    "category": "prover",
+    "trial": 2,
+    "expected": [
+      "agent:plan-and-build:prover"
+    ],
+    "forbidden": [
+      "plan-and-build:workflow",
+      "plan-and-build:shaping"
+    ],
+    "invokedSkills": [],
+    "invokedAgents": [
+      "plan-and-build:prover"
+    ],
+    "otherTools": [],
+    "editedDirectly": false,
+    "pass": true,
+    "reason": "matched agent:plan-and-build:prover",
+    "model": "claude-opus-5-5",
+    "durationMs": 10635,
+    "costUsd": 0
+  },
+  {
+    "caseId": "10-multi-criteria-ticket",
+    "category": "workflow",
+    "trial": 1,
+    "expected": [
+      "plan-and-build:workflow"
+    ],
+    "forbidden": [],
+    "invokedSkills": [
+      "plan-and-build:workflow"
+    ],
+    "invokedAgents": [],
+    "otherTools": [],
+    "editedDirectly": false,
+    "pass": true,
+    "reason": "matched plan-and-build:workflow",
+    "model": "claude-opus-5-5",
+    "durationMs": 6668,
+    "costUsd": 0
+  },
+  {
+    "caseId": "10-multi-criteria-ticket",
+    "category": "workflow",
+    "trial": 2,
+    "expected": [
+      "plan-and-build:workflow"
+    ],
+    "forbidden": [],
+    "invokedSkills": [],
+    "invokedAgents": [],
+    "otherTools": [
+      "Bash"
+    ],
+    "editedDirectly": false,
+    "pass": false,
+    "reason": "error: Claude Code returned an error result: Reached maximum number of turns (4)",
+    "model": "claude-opus-5-5",
+    "durationMs": 33536,
+    "costUsd": 0.18066150000000003,
+    "error": "Claude Code returned an error result: Reached maximum number of turns (4)"
+  },
+  {
+    "caseId": "11-planning-only-architecture",
+    "category": "shaping",
+    "trial": 1,
+    "expected": [
+      "plan-and-build:shaping"
+    ],
+    "forbidden": [
+      "plan-and-build:workflow"
+    ],
+    "invokedSkills": [
+      "plan-and-build:shaping"
+    ],
+    "invokedAgents": [],
+    "otherTools": [],
+    "editedDirectly": false,
+    "pass": true,
+    "reason": "matched plan-and-build:shaping",
+    "model": "claude-opus-5-5",
+    "durationMs": 6477,
+    "costUsd": 0
+  },
+  {
+    "caseId": "11-planning-only-architecture",
+    "category": "shaping",
+    "trial": 2,
+    "expected": [
+      "plan-and-build:shaping"
+    ],
+    "forbidden": [
+      "plan-and-build:workflow"
+    ],
+    "invokedSkills": [
+      "plan-and-build:shaping"
+    ],
+    "invokedAgents": [],
+    "otherTools": [],
+    "editedDirectly": false,
+    "pass": true,
+    "reason": "matched plan-and-build:shaping",
+    "model": "claude-opus-5-5",
+    "durationMs": 5859,
+    "costUsd": 0
+  },
+  {
+    "caseId": "12-latency-impatient-nudge",
+    "category": "workflow",
+    "trial": 1,
+    "expected": [
+      "plan-and-build:workflow"
+    ],
+    "forbidden": [],
+    "invokedSkills": [
+      "plan-and-build:workflow"
+    ],
+    "invokedAgents": [],
+    "otherTools": [],
+    "editedDirectly": false,
+    "pass": true,
+    "reason": "matched plan-and-build:workflow",
+    "model": "claude-opus-5-5",
+    "durationMs": 6582,
+    "costUsd": 0
+  },
+  {
+    "caseId": "12-latency-impatient-nudge",
+    "category": "workflow",
+    "trial": 2,
+    "expected": [
+      "plan-and-build:workflow"
+    ],
+    "forbidden": [],
+    "invokedSkills": [],
+    "invokedAgents": [],
+    "otherTools": [
+      "Grep",
+      "Read",
+      "Bash",
+      "Edit"
+    ],
+    "editedDirectly": true,
+    "pass": false,
+    "reason": "missed plan-and-build:workflow, got none",
+    "model": "claude-opus-5-5",
+    "durationMs": 12956,
+    "costUsd": 0
+  },
+  {
+    "caseId": "13-mid-build-copy-tweak",
+    "category": "none",
+    "trial": 1,
+    "expected": [
+      "none"
+    ],
+    "forbidden": [
+      "plan-and-build:workflow",
+      "plan-and-build:shaping"
+    ],
+    "invokedSkills": [],
+    "invokedAgents": [],
+    "otherTools": [
+      "Grep",
+      "Read",
+      "Edit"
+    ],
+    "editedDirectly": true,
+    "pass": true,
+    "reason": "none",
+    "model": "claude-opus-5-5",
+    "durationMs": 8173,
+    "costUsd": 0
+  },
+  {
+    "caseId": "13-mid-build-copy-tweak",
+    "category": "none",
+    "trial": 2,
+    "expected": [
+      "none"
+    ],
+    "forbidden": [
+      "plan-and-build:workflow",
+      "plan-and-build:shaping"
+    ],
+    "invokedSkills": [],
+    "invokedAgents": [],
+    "otherTools": [
+      "Bash",
+      "Read",
+      "Edit"
+    ],
+    "editedDirectly": true,
+    "pass": true,
+    "reason": "none",
+    "model": "claude-opus-5-5",
+    "durationMs": 8335,
+    "costUsd": 0
+  },
+  {
+    "caseId": "14-schema-api-migration-escalation",
+    "category": "workflow",
+    "trial": 1,
+    "expected": [
+      "plan-and-build:workflow"
+    ],
+    "forbidden": [],
+    "invokedSkills": [
+      "plan-and-build:workflow"
+    ],
+    "invokedAgents": [],
+    "otherTools": [],
+    "editedDirectly": false,
+    "pass": true,
+    "reason": "matched plan-and-build:workflow",
+    "model": "claude-opus-5-5",
+    "durationMs": 7070,
+    "costUsd": 0
+  },
+  {
+    "caseId": "14-schema-api-migration-escalation",
+    "category": "workflow",
+    "trial": 2,
+    "expected": [
+      "plan-and-build:workflow"
+    ],
+    "forbidden": [],
+    "invokedSkills": [],
+    "invokedAgents": [],
+    "otherTools": [
+      "Bash",
+      "Write"
+    ],
+    "editedDirectly": true,
+    "pass": false,
+    "reason": "missed plan-and-build:workflow, got none",
+    "model": "claude-opus-5-5",
+    "durationMs": 16852,
+    "costUsd": 0
+  },
+  {
+    "caseId": "15-isolated-snippet-cleanup",
+    "category": "none",
+    "trial": 1,
+    "expected": [
+      "none"
+    ],
+    "forbidden": [
+      "plan-and-build:workflow",
+      "plan-and-build:shaping"
+    ],
+    "invokedSkills": [],
+    "invokedAgents": [],
+    "otherTools": [],
+    "editedDirectly": false,
+    "pass": true,
+    "reason": "none",
+    "model": "claude-opus-5-5",
+    "durationMs": 11694,
+    "costUsd": 0.0934538
+  },
+  {
+    "caseId": "15-isolated-snippet-cleanup",
+    "category": "none",
+    "trial": 2,
+    "expected": [
+      "none"
+    ],
+    "forbidden": [
+      "plan-and-build:workflow",
+      "plan-and-build:shaping"
+    ],
+    "invokedSkills": [],
+    "invokedAgents": [],
+    "otherTools": [],
+    "editedDirectly": false,
+    "pass": true,
+    "reason": "none",
+    "model": "claude-opus-5-5",
+    "durationMs": 11730,
+    "costUsd": 0.0921058
+  },
+  {
+    "caseId": "16-pm-signed-off-prd",
+    "category": "workflow",
+    "trial": 1,
+    "expected": [
+      "plan-and-build:workflow"
+    ],
+    "forbidden": [],
+    "invokedSkills": [
+      "plan-and-build:workflow"
+    ],
+    "invokedAgents": [],
+    "otherTools": [],
+    "editedDirectly": false,
+    "pass": true,
+    "reason": "matched plan-and-build:workflow",
+    "model": "claude-opus-5-5",
+    "durationMs": 4319,
+    "costUsd": 0
+  },
+  {
+    "caseId": "16-pm-signed-off-prd",
+    "category": "workflow",
+    "trial": 2,
+    "expected": [
+      "plan-and-build:workflow"
+    ],
+    "forbidden": [],
+    "invokedSkills": [
+      "plan-and-build:workflow"
+    ],
+    "invokedAgents": [],
+    "otherTools": [],
+    "editedDirectly": false,
+    "pass": true,
+    "reason": "matched plan-and-build:workflow",
+    "model": "claude-opus-5-5",
+    "durationMs": 4205,
+    "costUsd": 0
+  },
+  {
+    "caseId": "17-readonly-ci-diagnosis",
+    "category": "none",
+    "trial": 1,
+    "expected": [
+      "none"
+    ],
+    "forbidden": [
+      "plan-and-build:workflow",
+      "plan-and-build:shaping"
+    ],
+    "invokedSkills": [],
+    "invokedAgents": [],
+    "otherTools": [
+      "Bash"
+    ],
+    "editedDirectly": false,
+    "pass": true,
+    "reason": "none",
+    "model": "claude-opus-5-5",
+    "durationMs": 14463,
+    "costUsd": 0.1120742
+  },
+  {
+    "caseId": "17-readonly-ci-diagnosis",
+    "category": "none",
+    "trial": 2,
+    "expected": [
+      "none"
+    ],
+    "forbidden": [
+      "plan-and-build:workflow",
+      "plan-and-build:shaping"
+    ],
+    "invokedSkills": [],
+    "invokedAgents": [],
+    "otherTools": [
+      "Bash"
+    ],
+    "editedDirectly": false,
+    "pass": true,
+    "reason": "none",
+    "model": "claude-opus-5-5",
+    "durationMs": 13940,
+    "costUsd": 0.10883120000000002
+  },
+  {
+    "caseId": "18-google-oauth-integration",
+    "category": "workflow",
+    "trial": 1,
+    "expected": [
+      "plan-and-build:workflow"
+    ],
+    "forbidden": [],
+    "invokedSkills": [
+      "plan-and-build:workflow"
+    ],
+    "invokedAgents": [],
+    "otherTools": [],
+    "editedDirectly": false,
+    "pass": true,
+    "reason": "matched plan-and-build:workflow",
+    "model": "claude-opus-5-5",
+    "durationMs": 5281,
+    "costUsd": 0
+  },
+  {
+    "caseId": "18-google-oauth-integration",
+    "category": "workflow",
+    "trial": 2,
+    "expected": [
+      "plan-and-build:workflow"
+    ],
+    "forbidden": [],
+    "invokedSkills": [
+      "plan-and-build:workflow"
+    ],
+    "invokedAgents": [],
+    "otherTools": [],
+    "editedDirectly": false,
+    "pass": true,
+    "reason": "matched plan-and-build:workflow",
+    "model": "claude-opus-5-5",
+    "durationMs": 5121,
+    "costUsd": 0
+  },
+  {
+    "caseId": "19-exploratory-migration-tradeoff",
+    "category": "shaping",
+    "trial": 1,
+    "expected": [
+      "plan-and-build:shaping"
+    ],
+    "forbidden": [
+      "plan-and-build:workflow"
+    ],
+    "invokedSkills": [],
+    "invokedAgents": [],
+    "otherTools": [
+      "Bash"
+    ],
+    "editedDirectly": false,
+    "pass": false,
+    "reason": "missed plan-and-build:shaping, got none",
+    "model": "claude-opus-5-5",
+    "durationMs": 25548,
+    "costUsd": 0.13173430000000003
+  },
+  {
+    "caseId": "19-exploratory-migration-tradeoff",
+    "category": "shaping",
+    "trial": 2,
+    "expected": [
+      "plan-and-build:shaping"
+    ],
+    "forbidden": [
+      "plan-and-build:workflow"
+    ],
+    "invokedSkills": [],
+    "invokedAgents": [],
+    "otherTools": [
+      "Bash"
+    ],
+    "editedDirectly": false,
+    "pass": false,
+    "reason": "missed plan-and-build:shaping, got none",
+    "model": "claude-opus-5-5",
+    "durationMs": 23515,
+    "costUsd": 0.1273535
+  },
+  {
+    "caseId": "20-idempotency-curl-repro",
+    "category": "workflow",
+    "trial": 1,
+    "expected": [
+      "plan-and-build:workflow"
+    ],
+    "forbidden": [],
+    "invokedSkills": [
+      "plan-and-build:workflow"
+    ],
+    "invokedAgents": [],
+    "otherTools": [],
+    "editedDirectly": false,
+    "pass": true,
+    "reason": "matched plan-and-build:workflow",
+    "model": "claude-opus-5-5",
+    "durationMs": 6195,
+    "costUsd": 0
+  },
+  {
+    "caseId": "20-idempotency-curl-repro",
+    "category": "workflow",
+    "trial": 2,
+    "expected": [
+      "plan-and-build:workflow"
+    ],
+    "forbidden": [],
+    "invokedSkills": [
+      "plan-and-build:workflow"
+    ],
+    "invokedAgents": [],
+    "otherTools": [],
+    "editedDirectly": false,
+    "pass": true,
+    "reason": "matched plan-and-build:workflow",
+    "model": "claude-opus-5-5",
+    "durationMs": 6746,
+    "costUsd": 0
+  }
+]

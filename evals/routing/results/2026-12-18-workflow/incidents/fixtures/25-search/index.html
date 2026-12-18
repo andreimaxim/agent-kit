@@ -1,0 +1,8 @@
+<select><option value="">All brands</option><option>Seaway</option><option>Bridge</option></select>
+<main></main>
+<script type="module">
+  import {mountCatalog} from './src/catalog.mjs';
+  mountCatalog(document.querySelector('select'), rows => {
+    document.querySelector('main').textContent = rows.map(r => r.name).join(', ');
+  }, [{brand:'Seaway', name:'Dock'}, {brand:'Bridge', name:'Pier'}]);
+</script>

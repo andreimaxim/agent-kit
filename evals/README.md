@@ -11,12 +11,22 @@ evals/<plugin>/skills|agents/<name>/
   cases.jsonl     Test cases, fixtures, and domain expectations
   fixtures/       Workspace directories copied into isolated temp folders
   judge.md        Rubric for the blinded model judge
-  results/        Gitignored run artifacts and comparison.md
+  results/        Saved experiments, one directory per run
 ```
 
 Cases in `cases.jsonl` can optionally set `setupCommand` (run inside the copied temp workspace with isolated git config before snapshotting and during grading, useful for git history or branch fixtures), `verifyCommand` (run after the subject finishes), and per-case `maxBudgetUsd` or `timeoutMs` overrides for multi-agent or long-running workflows.
 
 Each run writes its metadata (`run.json`), snapshotted inputs (`inputs/`), target snapshot (`target.md` and `target/`), full SDK sessions (`samples.jsonl`), versioned grade passes (`grades/` and `grades.jsonl`), per-case transcripts (`transcripts/`), and `summary.md`.
+
+## Saving results in Git
+
+Keep the run metadata, exact inputs, target versions, individual outcomes (including errors), and any grades together. Record which runs to compare and any limits on the evidence. See the [workflow routing trials](routing/results/2026-12-18-workflow/) and [shaping samples](plan-and-build/skills/shaping/results/).
+
+This repository is public. Git ignores new `samples.jsonl` files and generated transcripts and reports. Before staging a run:
+
+1. Check every tool call, including nested agents and shell commands, for access outside the fixture. A temporary directory can inherit the parent checkout's Git state. Flag affected trials even if you remove the output.
+2. Review prompts, answers, diffs, traces, errors, and grades for private data. Keep only fields you can publish. Remove reasoning blocks, signatures, local identifiers, and unrelated file contents. Keep the originals private.
+3. Compare the sanitized copy with the original for case and trial coverage, final answers, and deterministic check outcomes. Inspect the staged diff. Only force-add a specific `samples.jsonl` after replacing it with the reviewed copy.
 
 ## Commands
 
