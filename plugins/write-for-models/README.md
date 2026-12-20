@@ -21,7 +21,9 @@ For a repository-specific request, open that repository and identify the file or
 
 The plugin contains Markdown instructions. It includes no hooks, executable scripts, MCP servers, package dependencies, or background services.
 
-Claude can read and edit the instruction files relevant to your request. `building-skills` and `building-agents` use available parsers or validators to check frontmatter and references (including the Agent Skills specification at `https://agentskills.io/specification`), and offer activation or behavioral evaluation plans that require explicit approval before running through an agent or model. An approved evaluation uses the provider and tools you choose and can incur their normal charges.
+Claude can read and edit the instruction files relevant to your request. `building-skills` and `building-agents` use the target harness's available tools to validate skills and agents. `building-skills` also checks that referenced files exist.
+
+Both skills ask you to agree on the scope and cost of formal evaluations before running them. Your provider's normal charges apply.
 
 Claude Code's permissions and your project settings still apply to file edits and tool calls.
 
