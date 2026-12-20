@@ -21,7 +21,7 @@ check the evidence and resolve questions with the user. Delegate these responsib
 
 - `plan-and-build:implementer` designs the solution, changes code and tests, and runs the project's checks.
 - `plan-and-build:prover` independently verifies each claim by running the software.
-- `plan-and-build:reviewer` looks for defects by reading the plan, code and tests without running them.
+- `plan-and-build:reviewer` looks for defects in the plan, code and tests. It may run isolated tests to investigate a finding.
 - `plan-and-build:writer` edits the plan and writes the final brief.
 
 ## Shape

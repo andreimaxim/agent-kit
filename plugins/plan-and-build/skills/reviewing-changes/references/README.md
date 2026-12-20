@@ -6,15 +6,15 @@ Use this guide when writing or revising a review profile under `references/` for
 
 Read these files before drafting or editing a profile:
 
-- [`../../../agents/reviewer.md`](../../../agents/reviewer.md) for the shared review mechanics you must not repeat (read-only rules, diff pinning, reading callers and library versions, counterexample tracing, evidence standards, and report structure).
-- [`../SKILL.md`](../SKILL.md) for how profiles are dispatched blindly in parallel and how findings are triaged.
+- [`../../../agents/reviewer.md`](../../../agents/reviewer.md) for how the reviewer challenges assumptions, tests its conclusions against the evidence, and reports uncertainty.
+- [`../SKILL.md`](../SKILL.md) for how the caller sets the scope, launches independent reviews, and triages findings.
 - [`../../../../write-for-models/skills/writing-prompts/SKILL.md`](../../../../write-for-models/skills/writing-prompts/SKILL.md) for instruction structure, rule strength, and fresh-context concept checks.
 - [`../../../../write-for-people/skills/plain-writing/SKILL.md`](../../../../write-for-people/skills/plain-writing/SKILL.md) for prose clarity (one idea per paragraph, straight quotes, no em dashes, no colons joining prose clauses, no demonstratives in opening sentences, no decorative bold).
 - The existing sibling profiles in this directory so new criteria stay non-overlapping.
 
 ## Polishing process
 
-1. Start from the core counterfactual for the angle and draft the smallest profile that states only domain criteria. Leave inspection steps, evidence bars, and report sections to `agents/reviewer.md`.
+1. Start from the core counterfactual for the angle and draft the smallest profile that states only domain criteria. Leave shared reasoning to the reviewer and triage to the caller.
 2. Use direct imperatives rather than questions so every profile shares one reviewer voice.
 3. Put one idea in each paragraph with the topic sentence first. Use bullets for independent checks of equal weight, and avoid comma-separated laundry lists inside bullets.
 4. Prefer verified established terms of art over enumerating concrete code mechanisms. When introducing a term of art (such as "confused deputy paths", "test-induced design damage", or "delocalized plans"), test the bare term in a clean context on the target reviewer model without your explanation. Keep the exact term that retrieves the right literature rather than a near-synonym, and add only the distinctions or trade-off guards the clean-context check misses.
@@ -42,7 +42,7 @@ How feedback shaped it:
 - Dropped "or never varies across production and tests" from the test-isolation check because a single-implementation module can still hide a real decision.
 - Rewrote the KWIC thought experiment so it tests every difficult or changeable decision without sounding like past-tense diff changes or echoing "had to change" / "would have to change".
 - Replaced ambiguous "production cost" (sounds like runtime cost) and enumerated examples ("injected dependencies, interfaces, and thin layers") with the verified term "test-induced design damage" plus the thought experiment and trade-off guard.
-- Dropped a trailing conventions line because automated linters and `agents/reviewer.md`'s `Standards` section already cover it.
+- Dropped a trailing conventions line because linters and the reviewer's former `Standards` section covered it at the time.
 
 Final `design.md`:
 
@@ -80,7 +80,7 @@ How feedback shaped it:
 
 - Split security into its own parallel profile.
 - Cut redundant double-asking and nested comma-separated lists inside bullets, switched questions to direct imperatives, and separated missed requirements from regressions.
-- Replaced tracing instructions already owned by `agents/reviewer.md` with an anchor on the requested behavior and the existing contracts to preserve.
+- Replaced instructions on how to trace the code with what to check: the requested behavior and the existing contracts the change must preserve.
 - Dropped "on the changed path" so unimplemented requirements on untouched paths stay in scope, and added observable side effects and state transitions on normal success.
 - Replaced "mask a symptom" with a conditional bug-fix containment check so deliberately scoped containment fixes aren't falsely flagged.
 
@@ -197,7 +197,7 @@ How feedback shaped it:
 - Verified all four bold lead-in terms ("gaps in protection against regressions", "weak or tautological test oracles", "change-detector tests", and "erratic tests" vs "flaky tests") in clean Opus 5.5 (medium) contexts, kept `Erratic tests` (which retrieved Meszaros's *xUnit Test Patterns* taxonomy) with `unrepeatable and lonely tests` named explicitly, and kept all `where` clauses outcome-only so listed mechanisms wouldn't anchor or narrow retrieval.
 - Defined `Change-detector tests` by effect (a change in implementation alone breaks a test even when observable behavior, required side effects, and operational constraints stay the same) so tests asserting both observable behavior and incidental internals stay in scope.
 - Tightened the bug-fix counterfactual so setup breakage from a newly added helper doesn't masquerade as reproducing the original defect.
-- Kept `reviewer` strictly read-only because `implementer` already runs checks and `prover` handles runtime reproduction.
+- Left routine checks to `implementer` and runtime proof to `prover`. A reviewer can run an isolated test to investigate a finding.
 
 Final `testing.md`:
 
