@@ -29,14 +29,14 @@ A requested rename can edit files and run the repository's checks. Explanations 
 
 ## Sources
 
-`explaining-code` is inspired by HumanLayer's [show-me](https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md) skill and the explaining-code skill in [Amp's official plugins](https://github.com/andreimaxim/amp-official-plugins/blob/main/skills/explaining-code/SKILL.md). `naming-things` is adapted from Koleman Nix's [How to name things](https://kolemannix.com/blog/how-to-name-things/) and inspired by Lauren Tan's [reframe](https://github.com/cursor/plugins/blob/main/pstack/skills/reframe/SKILL.md) skill in `pstack`.
+`explaining-code` draws on HumanLayer's `show-me` skill and the `explaining-code` skill in Amp's official plugins. `naming-things` adapts Koleman Nix's “How to name things” and draws on Lauren Tan's `reframe` skill in `pstack`.
 
-`plain-writing` adapts Shreya Shankar's [Five Principles for Generating Readable AI Text in Bulk](https://fsdatalab.github.io/blog/agent-text-at-scale/), published October 29, 2026, from the [article source](https://github.com/fsdatalab/fsdatalab.github.io/blob/0c01cb07a244e7df461a7da51615fc3131bd1b79/_posts/2026-10-29-agent-text-at-scale.md). It combines the article's principles with the 25 rules and inline examples from the upstream [plain-writing skill](https://github.com/docwriter-org/plain-writing-skill/blob/f0d3630983ac7a82aa580f1c1509d72df739ee12/skills/plain-writing/SKILL.md). Related guidance is grouped by topic, with instructions before explanations and concise `Before` and `After` examples.
+`plain-writing` adapts Shreya Shankar's “Five Principles for Generating Readable AI Text in Bulk,” published October 29, 2026. It combines the article's principles with the 25 rules and inline examples from `docwriter-org/plain-writing-skill`. Related guidance is grouped by topic, with instructions before explanations and concise `Before` and `After` examples.
 
 The sentence and list-length rules distinguish prose from short labels and required data. The opening Accuracy and output rules require edits to preserve facts and qualifications, exclude code, identifiers, and exact quotations from style changes, and return paste-ready output without unsolicited edit lists.
 
 ## License
 
-The plugin's original material and the original plain-writing rules are MIT-licensed. [LICENSE](LICENSE) contains the MIT terms and copyright notices for Andrei Maxim and Shreya Shankar.
+The plugin's original material and the original plain-writing rules are MIT-licensed. The `LICENSE` file contains the MIT terms and copyright notices for Andrei Maxim and Shreya Shankar.
 
 The article text and transcribed figures in `plain-writing` remain attributed to Shreya Shankar. The article invites readers to use its checklist in coding agents or make a skill from it. Its source repository does not include a license file, and the plugin's MIT notice does not relicense the article.

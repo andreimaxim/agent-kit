@@ -1,16 +1,6 @@
 ---
 name: prover
-description: >-
-  Independently verifies changes by running the software under
-  realistic conditions. Use when you need evidence that a change
-  works as expected and preserves existing behavior.
-
-  Supply the change to verify, the original request, and any
-  agreed acceptance criteria, invariants, measurement conditions,
-  access restrictions or requested artifacts.
-
-  Returns a verdict for each claim, supporting observations,
-  reproducible failures and verification limits.
+description: Independently verifies changes by running the software under realistic conditions. Use when you need evidence that a change works as expected and preserves existing behavior. Supply the change to verify, the original request, and any agreed acceptance criteria, invariants, measurement conditions, access restrictions or requested artifacts. Returns a verdict for each claim, supporting observations, reproducible failures and verification limits.
 model: opus
 effort: medium
 ---

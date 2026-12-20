@@ -1,12 +1,10 @@
 {
   "name": "write-for-people",
-  "version": "0.3.15",
+  "version": "0.3.16",
   "description": "Explain code, choose names, and write plain prose for people to read",
   "icon": "./.claude-plugin/icon.png",
   "author": {
-    "name": "Andrei Maxim",
-    "url": "https://github.com/andreimaxim"
+    "name": "Andrei Maxim"
   },
-  "repository": "https://github.com/andreimaxim/claude-plugins",
   "keywords": ["explanation", "architecture", "naming", "terminology", "writing", "editing", "documentation"]
 }

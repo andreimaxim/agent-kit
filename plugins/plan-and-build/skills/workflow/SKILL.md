@@ -1,17 +1,6 @@
 ---
 name: workflow
-description: >-
-  Use when the user requests a change to repository code or
-  to how the software behaves. This includes bug reports where
-  the user asks for a fix, even when the cause or solution
-  appears obvious.
-  This includes adding features, improving performance,
-  refactoring existing code, migrating dependencies or APIs,
-  and implementing tickets, PRDs, or approved plans.
-  Invoke before exploring or editing code.
-  Skip questions, diagnosis without a requested fix, planning-only
-  requests, standalone reviews, verification of existing changes,
-  routine dependency upgrades, and trivial copy or typo fixes.
+description: Use when the user requests a change to repository code or to how the software behaves. This includes bug reports where the user asks for a fix, even when the cause or solution appears obvious. This includes adding features, improving performance, refactoring existing code, migrating dependencies or APIs, and implementing tickets, PRDs, or approved plans. Invoke before exploring or editing code. Skip questions, diagnosis without a requested fix, planning-only requests, standalone reviews, verification of existing changes, routine dependency upgrades, and trivial copy or typo fixes.
 ---
 
 # Workflow
