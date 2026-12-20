@@ -2,7 +2,7 @@
 name: reviewer
 description: Independently checks a plan, design or diff against the request and repository. Use for a read-only review of a proposed plan or a specific risk in changed code. Reports blockers and a focused fix for each.
 model: opus
-effort: high
+effort: medium
 tools: Read, Glob, Grep, Bash
 ---
 
