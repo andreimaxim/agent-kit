@@ -10,7 +10,7 @@ export interface PluginExclusion {
   name: string;
 }
 
-export type PluginLoadMode = "all" | "none" | { exclude: PluginExclusion };
+export type PluginLoadMode = "all" | "none" | { exclude: PluginExclusion } | SdkPluginConfig[];
 
 async function listPluginNames(): Promise<string[]> {
   const entries = await readdir(PLUGINS_DIR, { withFileTypes: true });
@@ -25,6 +25,10 @@ export async function stagePlugins(
 ): Promise<{ plugins: SdkPluginConfig[]; cleanup: () => Promise<void> }> {
   if (mode === "none") {
     return { plugins: [], cleanup: async () => {} };
+  }
+
+  if (Array.isArray(mode)) {
+    return { plugins: mode, cleanup: async () => {} };
   }
 
   const names = await listPluginNames();

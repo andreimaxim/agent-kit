@@ -1,6 +1,7 @@
 import type {
   SDKAssistantMessage,
   SDKPermissionDenial,
+  SdkPluginConfig,
   SDKResultSuccess,
   SDKUserMessage,
 } from "@anthropic-ai/claude-agent-sdk";
@@ -696,6 +697,27 @@ describe("hashing, workspace filtering, staging, and text proxies", () => {
       await writeFile(path.join(dir, "node_modules", "pkg", "index.js"), "x");
       await writeFile(path.join(dir, "src", "app.ts"), "export const x = 1;\n");
       assert.deepEqual(await listFiles(dir), ["src/app.ts"]);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("stages only the explicit plugins in order and leaves caller files intact", async () => {
+    const dir = await mkdtemp(path.join(tmpdir(), "eval-plugins-"));
+    try {
+      const expected: SdkPluginConfig[] = [
+        { type: "local", path: path.join(dir, "zeta"), skipMcpDiscovery: true },
+        { type: "local", path: path.join(dir, "alpha") },
+      ];
+      for (const plugin of expected) {
+        await mkdir(plugin.path);
+        await writeFile(path.join(plugin.path, "README.md"), "caller-owned");
+      }
+
+      const { plugins, cleanup } = await stagePlugins(structuredClone(expected));
+      assert.deepEqual(plugins, expected);
+      await cleanup();
+      assert.deepEqual(await listFiles(dir), ["alpha/README.md", "zeta/README.md"]);
     } finally {
       await rm(dir, { recursive: true, force: true });
     }

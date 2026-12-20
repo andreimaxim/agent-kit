@@ -53,6 +53,21 @@ Common flags:
 
 Run offline harness checks with `npm run typecheck` and `npm run test:evals`.
 
+## Custom experiments with local plugins
+
+The eval CLI selects plugins by run mode. When you call `runSession` in `evals/lib/claude.ts` directly, you can pass the complete list of SDK configs (`SdkPluginConfig[]`) in `plugins`. Point each `path` at a trusted plugin root containing skills, agents, or both.
+
+```ts
+await runSession({
+  cwd,
+  prompt,
+  skills: "all",
+  plugins: [{ type: "local", path: pluginRoot }],
+});
+```
+
+With `plugins: []`, the harness supplies no plugins. Keep the plugin directories unchanged through all retries. Clean up any temporary directories yourself after `runSession` finishes.
+
 ## Sessions with background agents
 
 Read the SDK stream to the end. The parent can still be processing replies when the last subagent finishes. `queued_turn_count` counts user messages and excludes system notifications, so it can be zero while replies are pending.
