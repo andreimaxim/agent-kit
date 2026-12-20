@@ -1,6 +1,6 @@
 {
   "name": "measure-and-improve",
-  "version": "0.1.15",
+  "version": "0.1.16",
   "description": "Build evals that find where an AI system falls short and show whether changes help",
   "icon": "./.claude-plugin/icon.png",
   "author": {

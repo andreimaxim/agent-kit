@@ -20,17 +20,15 @@ Choose characteristics that can change what the system should do. Explain each w
 
 Delegate value selection and tuple generation to a fresh subagent.
 
-```text
-Generate 20 distinct random tuples for <use case>.
-
-Dimensions:
-- <name>: <what varies>, e.g. <illustrative values>
-...
-
-Choose realistic values. The examples are illustrative, not exhaustive.
-Vary every dimension across the set. Return only the tuples, one per line,
-with one value per dimension in the order listed.
-```
+> Generate 20 distinct random tuples for [use case].
+>
+> Dimensions:
+> - [name]: [what varies], e.g. [illustrative values]
+> - ...
+>
+> Choose realistic values. The examples are illustrative, not exhaustive.
+> Vary every dimension across the set. Return only the tuples, one per line,
+> with one value per dimension in the order listed.
 
 Review the batch. Reject near-duplicates and any tuples that are unrealistic or inconsistent
 with the intended scenario.
@@ -43,19 +41,17 @@ tuples using the same criteria. Repeat until you have 20 accepted tuples.
 
 Use a fresh subagent for each approved tuple. Describe each value from the user's perspective.
 
-```text
-Use case: <use case>
-
-<dimension>: <what the user knows or believes>
-...
-
-Write one realistic request a user in this situation might send.
-Preserve any ambiguity or mistaken assumptions.
-
-Example: "<real or handwritten request, if available>"
-
-Return only the request.
-```
+> Use case: [use case]
+>
+> [dimension]: [what the user knows or believes]
+> ...
+>
+> Write one realistic request a user in this situation might send.
+> Preserve any ambiguity or mistaken assumptions.
+>
+> Example: "[real or handwritten request, if available]"
+>
+> Return only the request.
 
 Review the requests as a batch. Regenerate any that sound unnatural, miss the tuple's intent,
 or reveal the answer.
