@@ -5,114 +5,96 @@ description: Chooses, reviews, and fixes names, titles, and labels for code, doc
 
 # Naming things
 
-A good name tells the next person (or model) what a thing means, what it does, and what rules or
-constraints apply. Codebases and design discussions reuse their own names, so a vague or misleading
-label makes later work repeat the same misunderstanding.
+Choose names that tell the next reader what a thing means, how it behaves, and which constraints apply.
+A misleading name spreads the same misunderstanding as people reuse it in code and discussion.
 
-## Grounding in behavior
+## Establish the meaning
 
-Start from what the thing actually is or does rather than trusting the current name, title, or
-summary. Read the definition, callers, contracts, tests, stored records, or concrete description,
-and account for domain meaning, lifecycle, units, errors, and who reads the name (local variable,
-public API, column, folder, title, or UI label).
+Ground the name in actual behavior. Check definitions, callers, contracts, tests, stored records,
+or the user's concrete description. Consider domain meaning, lifecycle, units, errors, and who will
+read the name where it appears, from a local variable to a public API or UI label.
 
-Investigate when definitions and callers disagree instead of assuming either side is right, and
-resist anchoring on the user's framing or vocabulary (watch for the XY problem).
+Avoid anchoring on the existing name, summary, or user's framing. Watch for the XY problem.
+When a definition and its callers disagree, investigate before trusting either.
 
-When workspace files may bear on the answer, inspect them before making any claim about what is or
-isn't there.
+Inspect relevant workspace files before claiming anything is present or absent. If tracing callers,
+sibling conventions, or wire contracts is too large a job to do directly, consider asking a read-only
+codebase search subagent for excerpts and file locations.
 
-When tracing callers, sibling conventions, or wire contracts spans a codebase too large to inspect
-directly, consider delegating the survey to a read-only codebase search subagent and asking for
-concrete excerpts and file locations rather than a high-level summary.
+## Check the model
 
-## Principles
+Difficulty naming something can signal a modeling conflict. Explain the conflict plainly without
+hiding it behind a new name or prescribing a redesign.
 
-### Established terms of art
+- **Split meanings:** `documentDate` means upload time in one path and printed date in another.
+- **Overloaded state:** one `status` mixes independent dimensions such as payment and shipping.
+- **Ambiguous absence:** one empty value conflates distinct states, such as no override and a parse
+  failure, or nested optionals express the same absence twice.
+- **Bundled responsibilities:** if a class or function combines independent mechanisms with distinct
+  purposes or failure modes, name each rather than inventing an umbrella label. A workflow that
+  coordinates collaborators toward one outcome can still be a single concept.
 
-Look across systems, theory, design, and neighboring fields for established terms of art that
-already match the concept (such as `coyote time`, `information scent`, `progressive disclosure`,
-`linearizability`, or `vacuously true`), instead of echoing an imprecise label or coining a local
-one.
+## Choose the name
 
-Lead with the closest-fitting term. When broader or neighboring terms also apply, name them briefly
-with the one-line distinction between them, noting where a cross-field analogy breaks. Explain each
-term plainly for this case; skip decorative jargon, redundant synonyms, and unrequested citations
-(never invent links).
+### Established terms and local vocabulary
 
-When asked what to call a concept or whether a label works, stop after naming the terms and the main
-open distinction. Hold failure-mode lists and design checklists for follow-up. Call out unmentioned
-failure modes on turn 1 only when the user is diagnosing or reframing a problem.
+Look for a precise term of art across systems, theory, design, and neighboring fields before
+coining a term or echoing an imprecise label.
 
-### Concrete nouns and local metaphors
+Use ubiquitous language within each bounded context. Follow the codebase's vocabulary when it fits;
+challenge a misleading convention even if the codebase uses it consistently.
 
-When neither an established term of art nor the existing domain vocabulary fits, derive a concrete
-name from the behavior, lifecycle, and verbs rather than falling back on vague wrappers (`Manager`,
-`Service`, `Handler`, `Helper`, `Processor`).
+Read sibling names as a set. Make their relationships clear and distinguish facts, units, and
+semantics even when values coincide: event time vs. storage time, duration vs. instant, date vs.
+timestamp.
 
-First check whether a set of flags or procedural steps hides an unnamed domain concept (such as
-`Itinerary`, `Leg`, `Lease`, or `Ledger`). Use a metaphor only when it helps people reason about the
-behavior and suggests clear verbs and invariants (a `Ledger` implies append-only entries and
-reversals; an assembly line suggests `Bins` and `Parts`).
+### Scope and purpose
 
-Keep metaphors local to one mechanism or lifecycle instead of stretching one analogy across an
-entire system. Skip puns or obscure references, and check where the metaphor breaks. If it implies
-an invariant the code violates, prefer plain literal words.
+Keep a unit or purpose specific to one caller in that caller's local variable. Name a shared
+function or type for what it does across callers. Keep domain terms for domain-specific behavior.
+Replace needless wrappers with language or library idioms.
 
-### Concept vs. caller purpose
+### New names and metaphors
 
-Keep one caller's unit or reason in that caller's local variable, not on a general function or type,
-and replace pointless wrappers with an existing language or library idiom. Keep domain words when
-the behavior belongs to that domain, and don't make domain-specific behavior sound general.
+When neither an established term nor local vocabulary fits, check whether flags or procedural steps
+hide a domain concept such as a `Lease` or an `Itinerary`. Derive a concrete noun from the behavior,
+lifecycle, and verbs. Avoid vague fallbacks like `Manager`, `Service`, `Handler`, `Helper`, or `Processor`.
 
-### Ubiquitous language and conventions
+Use a metaphor only if it clarifies the behavior and suggests verbs and invariants. Keep it local
+to one mechanism or lifecycle. Test where it breaks: a `Ledger` suggests append-only entries and
+reversals. Prefer literal words if the code violates an implied invariant. Skip puns and obscure
+references.
 
-Keep one shared, precise ubiquitous language across code, docs, and conversation within a boundary,
-and read neighboring names as a set (struct fields, table columns, sibling functions) so their
-relationship is obvious at a glance.
+## Match the response to the request
 
-Adopt the codebase's vocabulary when it fits, but when an existing repo convention itself misnames
-what the code does, challenge the convention rather than preserving a misleading term for
-consistency.
+Advice and exploration don't authorize file edits.
 
-Keep distinct facts, units, and semantics separate across sibling names (such as a domain event vs.
-when a record was stored, a duration vs. a point in time, or a date vs. a timestamp), even when
-their values happen to match today.
+Explain each term plainly in context. Skip decorative jargon, redundant synonyms, and unrequested
+citations. Never invent links.
 
-### Modeling conflicts
+### Name a concept or evaluate a label
 
-Naming friction often signals a modeling problem rather than a vocabulary gap. Report the conflict
-in plain words instead of hiding it behind a new name, without prescribing a full redesign. Common
-examples include:
+- **Symbol, title, or label:** Lead with any modeling conflict or unresolved ambiguity. Offer
+  alternatives only while the meaning is open. Once clear, give one recommendation grounded in
+  evidence: keep the name, rename it, challenge the convention, or replace the wrapper with an idiom.
+- **Concept or pattern:** Lead with the closest term. If broader or neighboring terms also apply,
+  distinguish each in one line and say where any cross-field analogy breaks.
 
-- **Split meanings:** one symbol or field means different things in different places, such as
-  `documentDate` holding upload time in one path and printed date in another.
-- **Overloaded states:** one field or enum mixes independent axes, such as payment state and
-  shipping state in a single `status` column.
-- **Ambiguous absence:** one empty or nested optional value mixes distinct states, such as an
-  expected override and a parse failure, or expressing absence twice without distinct meanings.
-- **Bundled responsibilities:** one class or function combines several independent mechanisms, each
-  with its own concept or failure behavior, so no single name covers it. Name the underlying aspects
-  instead of inventing an umbrella label (a workflow that coordinates collaborators toward one
-  outcome is still one concept).
+Stop at the answer and the main open distinction. Save failure-mode lists and design checklists
+for follow-up.
 
-## Response modes
+### Explore a concept or reframe a problem
 
-Advice and exploration don't authorize editing files. Match your response to what the user asked
-for:
+Compare plausible problem classes and what distinguishes them. On the first turn, raise unmentioned
+failure modes only when diagnosing or reframing a problem and only if they change the diagnosis.
+Save fixes and implementation plans for follow-up.
 
-For a concrete symbol, title, or label, surface any modeling conflict or open ambiguity first; once
-the meaning is clear, give one evidence-backed recommendation (keep when accurate, rename, challenge
-a misleading convention, or replace a wrapper with an idiom), offering alternatives only when
-meaning is still open.
+While trade-offs remain open, go deeper on follow-up and end each exploratory turn with the main
+open question. Once settled, restate the concept or problem using only the terms that apply.
 
-When exploring an unnamed concept or reframing a problem, compare the candidate problem classes,
-what separates them, and unmentioned failure modes that change the diagnosis, while holding fixes
-and implementation plans for follow-up. Go deeper on follow-up while trade-offs stay open, ending
-exploratory turns with the main open question. Once settled, restate the concept or problem using
-only the terms that apply.
+### Perform a requested rename
 
-When asked to rename, perform a behavior-preserving refactoring separate from behavior changes or
-migrations: trace static references plus dynamic and wire contracts (strings, schemas, serialized
-fields, routes, config, docs), run the repository's checks, and report any compatibility-retained
-or unverified contracts.
+Keep the rename refactoring separate from behavior changes and migrations. Trace static and dynamic
+references and wire contracts, including strings, schemas, serialized fields, routes, configuration,
+and docs. Run the repository's checks. Report any contracts retained for compatibility or left
+unverified.
