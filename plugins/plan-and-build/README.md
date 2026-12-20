@@ -1,52 +1,48 @@
 # plan-and-build
 
-The plan-and-build plugin helps Claude Code turn a raw idea into working, reviewed code. It adds three skills and four subagents.
+Ask Claude Code for a change in ordinary language. For example:
 
-## How it works
+> Our monitor gets a 500 from `/health?verbose=1` even though the tests are green. Can you fix it? Keep the plain `/health` response as it is. Please try it over HTTP too.
 
-You start with a feature request, a ticket, or a bug report. Claude reads the codebase, asks about choices that affect behavior or scope, runs a small disposable spike when an assumption is uncertain, and checks the draft with an independent reviewer before presenting a plan covering `Goal`, `Behavior`, `Approach`, and optional `Constraints & Risks`.
+Claude can select `workflow` from the request alone. No repository `CLAUDE.md`, user rules, startup hook or Claude Code Workflows setting is required. Selection is a model decision. To start explicitly, use `/plan-and-build:workflow` followed by your request.
 
-After you approve the plan, Claude carries it out one bounded scope at a time (a single vertical slice or focused refactor that can be built and verified on its own), inspects each diff for design friction, and runs a fresh-context review on the integrated result before reporting it as ready. When you ask, or when unit and integration tests aren't enough, it runs disposable before-and-after end-to-end checks via `proving-changes` (and benchmarks via `profiler`).
+## What you approve
 
-## Skills
+Claude checks the request against the code and asks about decisions that affect behavior, scope or constraints. The main agent runs an experiment in a disposable detached Git worktree every time it shapes a change. A small fix may need only a quick reproduction and trial correction. A change spanning components may need an experiment across them.
 
-- `shaping` turns a code change or feature request into a concise, verified technical plan before editing code, and revises draft plans when requirements change.
-- `implementing` builds an agreed plan or multi-step feature in bounded scopes, fixes design friction as it goes, and verifies the integrated result.
-- `proving-changes` shows with disposable before-and-after evidence that a change works end to end and preserves the behavior the checks cover.
+A separate reviewer checks the draft before you see the plan covering `Goal`, `Behavior`, `Approach` and optional `Constraints & Risks`.
 
-## Subagents
+You approve the outcome and constraints. For example, a CSV export must finish within the agreed time, keep the current format and require no new service. A prototype shows one way to meet those requirements. The implementer can choose another. If you supply an already approved technical plan, Claude checks that it still fits and asks again only if a decision changes.
 
-- `builder` implements, spikes, or refactors one bounded scope at a time and verifies it with tests.
-- `reviewer` reviews a change, a plan, or a design as a skeptic and reports what should block it alongside the smallest fix for each blocker.
-- `researcher` answers questions about dependencies and external repositories by reading their source and history.
-- `profiler` benchmarks a performance change or compares implementation options and profiles what limits performance next.
+## What happens after approval
 
-## Example prompts
+The main conversation keeps the plan and coordinates four subagents:
 
-Use the prompts in a development checkout, and supply the plan or change each prompt refers to:
+- The `implementer` owns design, preparatory refactoring, code, tests and the project's deterministic checks.
+- The `prover` compares the actual system before and after when you request proof or the checks leave a runtime question open. For example, a passing test of a JSON helper doesn't establish what the HTTP server returns.
+- Fresh `reviewer` agents read the plan and diff in parallel to look for regressions, security issues, missing tests and design or convention problems. They don't receive the prover's conclusions.
+- The `writer` edits the plan before approval and prepares a review brief from the final diff and evidence. It can use `write-for-people:plain-writing` when that plugin is installed.
 
-- `/plan-and-build:shaping Our CSV export times out for large accounts. Shape a solution that keeps the current download format and doesn't add a new service.`
-- `/plan-and-build:implementing Implement the plan below. Keep the public API unchanged and verify each scope with the repository's checks.`
-- `/plan-and-build:proving-changes Prove that the current export fix handles an empty account and a large account. Compare the base revision with the changed code using local test data.`
+Confirmed failures go back to the implementer. Claude repeats checks, rechecks affected runtime behavior and reviews the updated diff. The result is a brief you can use before reading the diff, with the changes left in your working tree. Claude asks if a fix would change the agreement or if it cannot proceed.
+
+## Other entry points
+
+- `/plan-and-build:shaping` plans or revises a change without starting implementation.
+- `/plan-and-build:reviewing-changes` reviews a branch, diff or pull request without editing it.
+- `/plan-and-build:proving-changes` asks a fresh `prover` to verify an existing change and presents the evidence and its limits.
+
+Questions, isolated snippets, routine dependency upgrades and trivial copy edits don't call for the full workflow.
 
 ## Tools and permissions
 
-The plugin contains Markdown instructions and reference files. It includes no hooks, executable scripts, MCP servers, package dependencies, or background services.
-
-When you use its skills, Claude can read project files and Git history, edit code, run exploratory spikes in detached temporary git worktrees under `/tmp/claude-spike/`, and run the project's builds and tests through the tools available in your session. The proving skill can start local services and collect screenshots, recordings, logs, and timings, and the profiler can build and run before-and-after benchmarks and profilers in temporary worktrees.
-
-The researcher can clone the repositories relevant to your question, fetch their history, and read related issues, pull requests, and web documentation using your existing Git authentication and session tools. Research clones remain under `/tmp/claude-researcher/` (or the system temporary folder on Windows) until you remove them.
-
-The skills and subagents require explicit approval for publishing, deploying, or writing to production or shared external systems. Claude Code's permissions and your project settings still apply to every tool call.
+The plugin contains Markdown instructions and references. Claude Code's permissions still apply to file access, Git, builds, tests, local services and temporary worktrees. Approval of a plan does not authorize commits, pushes, deployments or writes to shared systems.
 
 ## Sources
 
-The `shaping` and `implementing` skills draw on ideas from [37signals' Shape Up](https://basecamp.com/shapeup), Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack), and Bryan Cantrill's [Execution in the Kingdom of Agents: Reflections on Abstraction and Complexity](https://speakerdeck.com/bcantrill/execution-in-the-kingdom-of-agents-reflections-on-abstraction-and-complexity).
+The workflow draws on [Shape Up](https://basecamp.com/shapeup), [pstack](https://github.com/cursor/plugins/tree/main/pstack), Bryan Cantrill's [Execution in the Kingdom of Agents](https://speakerdeck.com/bcantrill/execution-in-the-kingdom-of-agents-reflections-on-abstraction-and-complexity) and Boris Tane's [Outcome driven development](https://outcomedrivendevelopment.com/).
 
-The `builder`, `reviewer`, `researcher`, and `profiler` subagents draw on Amp's subagent patterns and Brendan Gregg's benchmarking checklist (via `pstack`'s [benchmark-checklist](https://github.com/cursor/plugins/blob/main/pstack/skills/benchmark-checklist/SKILL.md)).
-
-The `proving-changes` skill is adapted from the skill of the same name in [Amp's official plugins](https://github.com/ampcode/official-plugins/blob/main/skills/proving-changes/SKILL.md).
+The subagents draw on Amp's subagent patterns, [proving-changes](https://github.com/ampcode/official-plugins/blob/main/skills/proving-changes/SKILL.md) and Brendan Gregg's [benchmarking checklist via pstack](https://github.com/cursor/plugins/blob/main/pstack/skills/benchmark-checklist/SKILL.md).
 
 ## License
 
-MIT. See [LICENSE](LICENSE), included in the plugin folder.
+MIT. See [LICENSE](LICENSE).

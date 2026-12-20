@@ -13,20 +13,24 @@ code it touches, noting `HEAD` when inside a Git repository.
 - **Original request and settled decisions.** Verify that no requirement or ticket comment from the
   original request was silently dropped, and that settled user decisions are reflected accurately
   without reopening them unless they introduce a technical bug or hidden trap.
-- **Unresolved questions.** Block on any open question that changes the problem, outcome, limits,
-  or a hard-to-reverse choice so the caller asks the user before presenting the plan; leave easily
-  reversible internal choices open.
-- **Behavior-to-approach parity.** Verify that `Approach` supports every rule, example, and
-  scenario in `Behavior` without violating any listed `Must not happen` invariant. Treat spike
-  findings in the brief as claims to check against code and tests rather than accepting them
-  blindly.
+- **Success and constraints.** Block if the plan leaves out why the change matters, observable
+  success, or what must stay true. Flag any unresolved conflict or trade-off the user didn't
+  approve. For a metric, check the agreed target, measurement point, and conditions. A pending
+  measurement alone doesn't block the plan.
+- **Technical decisions.** Block on unapproved changes to commitments, scope, or operating
+  obligations and unresolved decisions the user requires. For each technical mandate the user
+  didn't specify, try to find a different design that meets every commitment. If you find one,
+  flag the mandate as an implementation choice, even if it appears in `Behavior`.
+- **Behavior-to-approach parity.** Trace `Approach` through the owning code. Verify it accounts for
+  real traps and supports every rule, example, and scenario in `Behavior` without violating any
+  `Must not happen` invariant. Check spike claims against code and tests.
 - **Plan scope and format.** Block plans that include permanent test checklists, test file edit
   plans, or API and reference documentation edit plans (allow only a brief risk or preparatory note
   when a shared fixture must change). Flag internal class, method, symbol, or database column names
   leaked into `Behavior`, implementation method bodies in `Approach`, prose duplicating a visual,
   or an unclear multi-component sequence that needs a table or diagram.
-- **Optional sections.** Judge `Constraints & Risks` by whether a real hazard, trap, or agreed
-  exclusion is missing rather than expecting empty sections to be filled.
+- **Optional sections.** Check for missing hazards, prerequisites, or agreed exclusions rather
+  than expecting empty sections in `Constraints & Risks`.
 
 ## Assumptions and unverified claims
 
