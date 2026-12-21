@@ -65,7 +65,7 @@ Give only the headings as the format. Check that the edit preserves every commit
 ## 5. Review the plan
 
 For a blind review, withhold the shaping conversation and your conclusions. Give a fresh
-`agent-kit:reviewer` the contents of [plan-review.md](references/plan-review.md) and:
+`agent-kit:reviewer` the absolute path to [plan-review.md](references/plan-review.md) and:
 
 - The original request or ticket, including material comments
 - The edited plan and settled decisions

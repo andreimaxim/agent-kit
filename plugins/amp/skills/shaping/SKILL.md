@@ -5,7 +5,7 @@ description: Use when the user asks to plan, design, explore trade-offs for a pr
 
 # Shaping
 
-Find the named am_ tools with tool_search. Pass each assignment as `brief` and set `release` to "1.0.0". If the releases differ, stop and report the mismatch.
+Find the named am_ tools with tool_search. Pass each assignment as `brief` and set `release` to "1.0.1". If the releases differ, stop and report the mismatch.
 
 Agree on the outcome and constraints before implementation. Show why the change is feasible while
 leaving implementation free to find a better solution within those commitments.

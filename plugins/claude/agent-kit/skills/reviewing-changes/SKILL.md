@@ -12,7 +12,7 @@ untracked files, against `HEAD`. Review a branch from its merge base with the ta
 
 ## 2. Run independent reviews
 
-Prepare a separate brief for each review profile:
+Launch one fresh `agent-kit:reviewer` in parallel for each review profile:
 
 - [correctness.md](references/correctness.md)
 - [security.md](references/security.md)
@@ -20,12 +20,11 @@ Prepare a separate brief for each review profile:
 - [readability.md](references/readability.md)
 - [testing.md](references/testing.md)
 
-Include the contents of that profile, the same base, candidate and affected paths, and the original request, agreed plan and constraints when available.
+Give each reviewer the absolute path to its profile, the same base, candidate, and affected paths,
+and the original request, agreed plan, and constraints when available.
 
 Keep reviews blind. Withhold implementation history, proof results, test verdicts, and your
 conclusions.
-
-Call `mcp__agent-kit__review_changes` once with a `briefs` object keyed by correctness, design, readability, security, testing. Match the returned agent IDs to their final reports. A start is not a completed review. Report any missing or denied review.
 
 ## 3. Triage findings
 

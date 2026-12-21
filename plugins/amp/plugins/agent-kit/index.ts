@@ -9,8 +9,8 @@ export default function register(amp: PluginAPI) {
     const prompt = readFileSync(new URL(`./agents/${name}.md`, import.meta.url), "utf8");
     const agent = amp.createAgent({
       name: `agent-kit:${name}`,
-      model: "anthropic/claude-opus-5-5",
-      reasoningEffort: "medium",
+      model: "openai/gpt-6.3-astra",
+      reasoningEffort: name === "implementer" || name === "reviewer" ? "high" : "medium",
       instructions: `Perform only your assigned role. Return the result or blocker to the caller.\n${prompt}`,
       tools: name === "writer"
         ? { include: ["Read"], exclude: ["tool_search", "code_exec"] }

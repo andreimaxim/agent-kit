@@ -5,7 +5,7 @@ description: Verifies an existing change by running the software under realistic
 
 # Proving changes
 
-Find the named am_ tools with tool_search. Pass each assignment as `brief` and set `release` to "1.0.0". If the releases differ, stop and report the mismatch.
+Find the named am_ tools with tool_search. Pass each assignment as `brief` and set `release` to "1.0.1". If the releases differ, stop and report the mismatch.
 
 Give the user enough evidence to judge whether a change works as expected without reading the code.
 
