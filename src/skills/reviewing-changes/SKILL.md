@@ -12,7 +12,7 @@ untracked files, against `HEAD`. Review a branch from its merge base with the ta
 
 ## 2. Run independent reviews
 
-Prepare a separate brief for each review profile:
+{{start-reviews}}
 
 - [correctness.md](references/correctness.md)
 - [security.md](references/security.md)
@@ -20,7 +20,7 @@ Prepare a separate brief for each review profile:
 - [readability.md](references/readability.md)
 - [testing.md](references/testing.md)
 
-Include the contents of that profile, the same base, candidate and affected paths, and the original request, agreed plan and constraints when available.
+{{review-inputs}}
 
 Keep reviews blind. Withhold implementation history, proof results, test verdicts, and your
 conclusions.

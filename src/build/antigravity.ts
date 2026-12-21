@@ -15,6 +15,7 @@ export function buildAntigravity(destination: string) {
   Kit.writeSkills(destination, {
     agent,
     skill: name => name,
+    handoff: "contents",
     dispatch: "Launch a fresh `{{agent:reviewer}}` subagent for each brief in parallel. Wait for all reports before triage.",
   });
 }

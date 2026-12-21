@@ -548,18 +548,13 @@ describe("judge blinding and tool trace", () => {
     assert.equal(targetWasActivated(calls, { kind: "agents", name: "implementer" }), false);
   });
 
-  it("counts reviewer starts through the mod, not denials, and hides dispatch from the judge", () => {
-    const reviewer = { kind: "agents", name: "reviewer" } as const;
-    for (const status of ["denied", "started"]) {
-      const session = makeSession({
-        messages: [
-          assistantMsg([{ type: "tool_use", id: "a1", name: "mcp__agent-kit__review_changes", input: {} }]),
-          userToolResultMsg("a1", JSON.stringify([{ profile: "design", status }])),
-        ],
-      });
-      assert.equal(targetWasActivated(Session.toolCalls(session), reviewer), status === "started");
-      assert.equal(formatTraceForJudge(session), "(no tool calls)");
-    }
+  it("does not count a denied reviewer start as an activation", () => {
+    const input = { subagent_type: "agent-kit:reviewer", prompt: "design brief" };
+    const session = makeSession({
+      messages: [assistantMsg([{ type: "tool_use", id: "a1", name: "Agent", input }])],
+      denials: [{ tool_name: "Agent", tool_use_id: "a1", tool_input: input }],
+    });
+    assert.equal(targetWasActivated(Session.toolCalls(session), { kind: "agents", name: "reviewer" }), false);
   });
 
   it("shows the saved case prompt, not the forced invocation", () => {

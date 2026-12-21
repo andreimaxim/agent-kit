@@ -19,7 +19,7 @@ import {
 import { writeRunReport } from "./report.ts";
 import { RunStore, type Run, type Sample } from "./run-store.ts";
 import * as Session from "./session.ts";
-import { reviewToolName, runtimeName } from "../../build/claude.ts";
+import { runtimeName } from "../../build/claude.ts";
 import { computeJudgeHash, type EvalCase, type EvalTarget } from "./targets.ts";
 import { formatNumberedFixtures, getFixtureLineCounts, runInWorkspace } from "./workspace.ts";
 
@@ -43,7 +43,7 @@ const JUDGE_SCHEMA: Record<string, unknown> = {
 
 export function formatTraceForJudge(session: Session.Session): string {
   // Blind the judge to Skill invocations and subagent types so verdicts stay unbiased.
-  const visible = Session.toolCalls(session).filter((t) => t.name !== "Skill" && t.name !== reviewToolName);
+  const visible = Session.toolCalls(session).filter((t) => t.name !== "Skill");
   if (visible.length === 0) return "(no tool calls)";
 
   return visible
@@ -70,14 +70,7 @@ export function targetWasActivated(
 ): boolean {
   const name = runtimeName(target.name);
   if (target.kind === "agents") {
-    return calls.some((c) => {
-      if (c.isError || c.denied) return false;
-      if (c.name === reviewToolName && target.name === "reviewer") {
-        // The mod spawns agents directly; failed or denied starts are not activations.
-        return /"status"\s*:\s*"started"/.test(c.result ?? "");
-      }
-      return c.name === "Agent" && c.input.subagent_type === name;
-    });
+    return calls.some((c) => !c.isError && !c.denied && c.name === "Agent" && c.input.subagent_type === name);
   }
   return calls.some((c) => c.name === "Skill" && c.input.skill === name);
 }

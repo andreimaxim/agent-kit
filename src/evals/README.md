@@ -66,7 +66,7 @@ For a pilot that needs interactive tool approvals, pass `query` a finite async i
 
 ### Leave-one-out control and environment parity
 
-Compare each candidate against a leave-one-out baseline (`--baseline`) from the same source revision. Removing the entire kit would conflate the target with sibling skills or agents that activate on near-misses. Subjects run with the `claude_code` preset and toolset under `permissionMode: "auto"` with a `$1.00` default per-sample budget. For agent suites, routing counts direct agent calls and confirmed reviewer starts from the review dispatch tool.
+Compare each candidate against a leave-one-out baseline (`--baseline`) from the same source revision. Removing the entire kit would conflate the target with sibling skills or agents that activate on near-misses. Subjects run with the `claude_code` preset and toolset under `permissionMode: "auto"` with a `$1.00` default per-sample budget. For agent suites, routing counts direct agent calls that were not denied or failed.
 
 Comparison deltas (`vs Base`) appear only when a candidate and baseline share the same `datasetHash`, judged case cohort, model, system prompt preset, permission mode, budget, and `judgeHash`. Separating `datasetHash` from `judgeHash` keeps rubric changes distinct from prompt or fixture changes.
 
@@ -86,6 +86,6 @@ Easy cases that already pass at baseline remain in the suite as regression guard
 
 ### Blinded and calibrated judging
 
-The judge receives the saved case prompt without any forced prefix. The harness omits `Skill` and review dispatch calls and redacts subagent types from the trace. Rubrics avoid wording copied from the skill so they measure outcome quality rather than compliance with a house style. Deterministic checks (required file reads, forbidden edits, and verification commands) run separately from the model judge and apply to near-miss cases too, while out-of-bounds line-citation warnings are surfaced alongside `grounding`.
+The judge receives the saved case prompt without any forced prefix. The harness omits `Skill` calls and redacts subagent types from the trace. Rubrics avoid wording copied from the skill so they measure outcome quality rather than compliance with a house style. Deterministic checks (required file reads, forbidden edits, and verification commands) run separately from the model judge and apply to near-miss cases too, while out-of-bounds line-citation warnings are surfaced alongside `grounding`.
 
 Before trusting a new or edited rubric, check it against ground truth. First, label a blind sample of saved responses by hand and check agreement per dimension. Second, feed synthetic known-bad answers to verify that a dimension with a 100% pass rate can actually fail. Third, re-grade the same frozen samples multiple times (using versioned grade passes) to measure the judge's flip rate.

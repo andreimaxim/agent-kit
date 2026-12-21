@@ -14,6 +14,7 @@ export function buildAmp(destination: string) {
     agent: role => `am_${role}`,
     skill: name => name,
     delegation: `Find the named am_ tools with tool_search. Pass each assignment as \`brief\` and set \`release\` to \"${Kit.version}\". If the releases differ, stop and report the mismatch.`,
+    handoff: "contents",
     dispatch: "Call `{{agent:reviewer}}` once per brief in parallel using Promise.all in code_exec. Wait for all reports before triage.",
   });
 }

@@ -4,7 +4,7 @@ Use the section for the requested platform. Install only on the machine or accou
 
 ## Claude Code
 
-For local desktop and terminal use, sign into the same account and organization in both. If Enterprise policy blocks custom marketplaces or mods, ask the administrator before proceeding. Personal and work accounts have separate installs.
+For local desktop and terminal use, sign into the same account and organization in both. If Enterprise policy blocks custom marketplaces, ask the administrator before proceeding. Personal and work accounts have separate installs.
 
 1. Open [Customize > Plugins](https://claude.ai/customize/plugins) in Claude. Choose **Add > Add marketplace**, enter `andreimaxim/agent-kit`, then add the **agent-kit** plugin from that marketplace.
 2. Under **Manage marketplaces**, enable **Sync automatically** for the GitHub marketplace.
@@ -29,6 +29,8 @@ agy plugin list --json
 ```
 
 The install replaces the local bundle with the version on `main`. Keep personal edits outside the installed folder. For a specific tag, check out that tag in a clean copy and run `agy plugin install ./plugins/antigravity` from it instead. Confirm `agent-kit` is enabled at the expected version with all 11 skills and `am-implementer`, `am-prover`, `am-reviewer` and `am-writer`. Open fresh CLI and desktop sessions under the same OS user and verify discovery in both. Reinstall on request, never at session startup.
+
+Antigravity accepts only `inherit`, `flash` or `pro` [for subagents](https://antigravity.google/docs/subagents), so Agent Kit uses `model: inherit` for all four. The plugin can’t require Neon High. Select **Gemini Neon** at **High** directly instead of **Orchestrator**. In the desktop app, choose it in the model selector under the prompt box; the conversation keeps it. In the CLI, run `/model` to select Gemini Neon, then `/effort high`; both persist across sessions. See [models](https://antigravity.google/docs/models) and [`/effort`](https://antigravity.google/docs/cli/commands/effort).
 
 ## Amp
 

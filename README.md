@@ -10,13 +10,13 @@ For example, ask “Review the current diff against the approved plan.” The ma
 | Explain code and write for people | `explaining-code`, `naming-things`, `plain-writing` |
 | Design skills, agents and evals | `building-skills`, `building-agents`, `writing-prompts`, `generating-scenarios` |
 
-The implementer changes code and tests. The prover independently checks behavior. The reviewer challenges a plan or change. The writer edits the plan and drafts the final brief. They work under the host's permissions. The Claude Code mod registers the roles and a batch review tool at startup. It never downloads updates or starts agents on its own.
+The implementer changes code and tests. The prover independently checks behavior. The reviewer challenges a plan or change. The writer edits the plan and drafts the final brief. They work under the host's permissions. Claude Code loads them as plugin agents from `agents/`, and the caller decides when to start them.
 
 ## Develop in `src/`
 
 Use Node 24 and npm. Run `npm ci` and `npm run check` to rebuild the packages, typecheck, run the offline tests and validate the Claude marketplace and plugin. With `agy`, Git, Bash and `jq` installed, run `bash src/build/install.test.sh` to test Claude and Antigravity installation in a disposable home. No model account is required for these checks.
 
-Edit skills under `src/skills/` and roles under `src/agents/`. The generators in `src/build/` resolve `{{skill:name}}` and `{{agent:name}}` to each client's names. The caller supplies the briefs in every client. Claude checks the full set before starting any review. Antigravity uses native subagents. Amp exposes one tool per role and rejects calls from mismatched skill releases.
+Edit skills under `src/skills/` and roles under `src/agents/`. The generators in `src/build/` resolve `{{skill:name}}` and `{{agent:name}}` to each client's names. In Claude Code, the caller launches the reviewers in parallel and gives each the absolute path to its review profile. In Antigravity and Amp, the caller writes each brief with the profile's contents. Antigravity starts one native reviewer subagent per brief. Amp exposes one tool per role and rejects calls from mismatched skill releases.
 
 The [eval harness](src/evals/README.md) builds a temporary Claude package from source. Use `npm run evals -- --help` to list available suites. Sampling and model grading cost money.
 

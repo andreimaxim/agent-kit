@@ -35,23 +35,36 @@ export function agents(exclude?: Exclusion) {
     .map(role => definition(readFileSync(join(source, "agents", `${role}.md`), "utf8"), role));
 }
 
-export const profiles = readdirSync(join(source, "skills/reviewing-changes/references"))
-  .map(file => file.replace(/\.md$/, "")).sort();
+const handoffs = {
+  paths: {
+    "start-reviews": "Launch one fresh `{{agent:reviewer}}` in parallel for each review profile:",
+    "review-inputs": "Give each reviewer the absolute path to its profile, the same base, candidate, and affected paths,\nand the original request, agreed plan, and constraints when available.",
+    "plan-review-profile": "the absolute path to",
+  },
+  contents: {
+    "start-reviews": "Prepare a separate brief for each review profile:",
+    "review-inputs": "Include the contents of that profile, the same base, candidate and affected paths, and the original request, agreed plan and constraints when available.",
+    "plan-review-profile": "the contents of",
+  },
+};
 
-interface Binding {
+type Binding = {
   agent: (name: string) => string;
   skill: (name: string) => string;
-  dispatch: string;
   delegation?: string;
-}
+} & ({ handoff: "paths" } | { handoff: "contents"; dispatch: string });
 
 export function writeSkills(destination: string, binding: Binding, exclude?: Exclusion) {
+  const dispatch = binding.handoff === "contents" ? `${binding.dispatch}\n\n` : "";
   for (const skill of skillNames) {
     if (exclude?.kind === "skills" && skill === exclude.name) continue;
     const dir = join(destination, "skills", skill);
     cpSync(join(source, "skills", skill), dir, { recursive: true });
     const file = join(dir, "SKILL.md");
-    const template = readFileSync(file, "utf8").replace("{{dispatch-reviews}}", binding.dispatch);
+    let template = readFileSync(file, "utf8").replace("{{dispatch-reviews}}\n\n", dispatch);
+    for (const [key, value] of Object.entries(handoffs[binding.handoff])) {
+      template = template.replace(`{{${key}}}`, value);
+    }
     let text = template.replace(/\{\{(agent|skill):([\w-]+)\}\}/g, (_, kind: "agent" | "skill", id: string) => {
       if (!(kind === "agent" ? agentNames : skillNames).includes(id)) {
         throw new Error(`${skill} references unknown ${kind}: ${id}`);
