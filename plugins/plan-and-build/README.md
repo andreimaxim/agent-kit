@@ -4,7 +4,7 @@ Ask Claude Code for a change in ordinary language. For example:
 
 > Our monitor gets a 500 from `/health?verbose=1` even though the tests are green. Can you fix it? Keep the plain `/health` response as it is. Please try it over HTTP too.
 
-Claude can select `workflow` from the request alone. No repository `CLAUDE.md`, user rules, startup hook or Claude Code Workflows setting is required. Selection is a model decision. To start explicitly, use `/plan-and-build:workflow` followed by your request.
+Claude decides whether to use `workflow` based on your request. You don't need any extra setup. To choose it explicitly, start your request with `/plan-and-build:workflow`.
 
 ## What you approve
 
@@ -21,7 +21,7 @@ The main conversation keeps the plan and coordinates four subagents:
 - The `implementer` owns design, preparatory refactoring, code, tests and the project's deterministic checks.
 - The `prover` compares the actual system before and after when you request proof or the checks leave a runtime question open. For example, a passing test of a JSON helper doesn't establish what the HTTP server returns.
 - Fresh `reviewer` agents read the plan and diff in parallel to look for regressions, security issues, missing tests and design or convention problems. They don't receive the prover's conclusions.
-- The `writer` edits the plan before approval and prepares a review brief from the final diff and evidence. It can use `write-for-people:plain-writing` when that plugin is installed.
+- The `writer` edits the plan before approval and prepares a review brief from the final diff and evidence.
 
 Confirmed failures go back to the implementer. Claude repeats checks, rechecks affected runtime behavior and reviews the updated diff. The result is a brief you can use before reading the diff, with the changes left in your working tree. Claude asks if a fix would change the agreement or if it cannot proceed.
 
@@ -29,7 +29,7 @@ Confirmed failures go back to the implementer. Claude repeats checks, rechecks a
 
 - `/plan-and-build:shaping` plans or revises a change without starting implementation.
 - `/plan-and-build:reviewing-changes` reviews a branch, diff or pull request without editing it.
-- `/plan-and-build:proving-changes` asks a fresh `prover` to verify an existing change and presents the evidence and its limits.
+- `/plan-and-build:proving-changes` verifies an existing change and reports what the evidence shows and what remains uncertain.
 
 Questions, isolated snippets, routine dependency upgrades and trivial copy edits don't call for the full workflow.
 
