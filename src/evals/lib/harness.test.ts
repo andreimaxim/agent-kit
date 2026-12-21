@@ -720,20 +720,17 @@ describe("hashing, workspace filtering, staging, and text proxies", () => {
     for (const kit of [full, agentBase]) {
       const home = path.dirname(kit.dir);
       // Initialize Claude without sending a model prompt or reading the user's account.
-      const session = query({ prompt: (async function* () {})(), options: {
+      // Async disposal waits for Claude to exit, so it cannot write into the staged home after removal.
+      await using session = query({ prompt: (async function* () {})(), options: {
         pathToClaudeCodeExecutable: "claude", cwd: home, plugins: [{ type: "local", path: kit.dir }],
         settingSources: [], strictMcpConfig: true, persistSession: false,
         env: { PATH: process.env.PATH, HOME: home, CLAUDE_CONFIG_DIR: path.join(home, ".claude"),
           CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1", ANTHROPIC_BASE_URL: "http://127.0.0.1:1" },
       } });
-      try {
-        const names = (items: { name: string }[]) => items.map(item => item.name).filter(n => n.startsWith("agent-kit:")).sort();
-        const roles = agentNames.filter(name => kit === full || name !== "reviewer");
-        assert.deepEqual(names(await session.supportedAgents()), roles.map(runtimeName));
-        assert.deepEqual(names(await session.supportedCommands()), skillNames.map(runtimeName));
-      } finally {
-        session.close();
-      }
+      const names = (items: { name: string }[]) => items.map(item => item.name).filter(n => n.startsWith("agent-kit:")).sort();
+      const roles = agentNames.filter(name => kit === full || name !== "reviewer");
+      assert.deepEqual(names(await session.supportedAgents()), roles.map(runtimeName));
+      assert.deepEqual(names(await session.supportedCommands()), skillNames.map(runtimeName));
     }
   });
 
