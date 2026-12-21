@@ -1,51 +1,37 @@
-# claude-plugins
+# Agent Kit
 
-Claude Code plugins for planning and building features, explaining code, writing for people or models, and designing AI evals. You can install each plugin on its own.
+Agent Kit gives Claude Code, Antigravity and Amp the same skills and agents. One release contains the instructions and the platform code that runs them. [Install or update Agent Kit](INSTALL.md).
 
-## Plugins
+For example, ask “Review the current diff against the approved plan.” The main agent reads the change, selects the review criteria and gives each reviewer one independent brief. It checks the findings against the code before reporting them. A code review can run five subagents and incur model charges.
 
-| Plugin | Description |
-| :- | :- |
-| [plan-and-build](plugins/plan-and-build) | Shape a raw idea into a bounded plan, then implement it |
-| [write-for-people](plugins/write-for-people) | Explain code, choose names, and write plain prose for people to read |
-| [write-for-models](plugins/write-for-models) | Write and revise skills, system prompts, and other model instructions |
-| [measure-and-improve](plugins/measure-and-improve) | Build evals that find where an AI system falls short and show whether changes help |
+| Task | Skills |
+| --- | --- |
+| Plan and ship a change | `workflow`, `shaping`, `proving-changes`, `reviewing-changes` |
+| Explain code and write for people | `explaining-code`, `naming-things`, `plain-writing` |
+| Design skills, agents and evals | `building-skills`, `building-agents`, `writing-prompts`, `generating-scenarios` |
 
-Each plugin's README describes its skills and subagents. Claude loads a skill when a request matches its description, and you can also invoke one directly as `/<plugin>:<skill>`.
+The implementer changes code and tests. The prover independently checks behavior. The reviewer challenges a plan or change. The writer edits the plan and drafts the final brief. They work under the host's permissions. The Claude Code mod registers the roles and a batch review tool at startup. It never downloads updates or starts agents on its own.
 
-## Install
+## Develop in `src/`
 
-```bash
-claude plugin marketplace add andreimaxim/claude-plugins
-claude plugin install plan-and-build@andreimaxim
-```
+Use Node 24 and npm. Run `npm ci` and `npm run check` to rebuild the packages, typecheck, run the offline tests and validate the Claude marketplace and plugin. With `agy`, Git, Bash and `jq` installed, run `bash src/build/install.test.sh` to test Claude and Antigravity installation in a disposable home. No model account is required for these checks.
 
-Inside a Claude Code session, run these instead:
+Edit skills under `src/skills/` and roles under `src/agents/`. The generators in `src/build/` resolve `{{skill:name}}` and `{{agent:name}}` to each client's names. The caller supplies the briefs in every client. Claude checks the full set before starting any review. Antigravity uses native subagents. Amp exposes one tool per role and rejects calls from mismatched skill releases.
 
-```
-/plugin marketplace add andreimaxim/claude-plugins
-/plugin install plan-and-build@andreimaxim
-```
+The [eval harness](src/evals/README.md) builds a temporary Claude package from source. Use `npm run evals -- --help` to list available suites. Sampling and model grading cost money.
 
-It's recommended to turn on auto-update, which is off by default for marketplaces outside Anthropic's own. To turn it on, run `/plugin` in a Claude Code session, open the **Marketplaces** tab, select `andreimaxim`, and choose **Enable auto-update**.
+## Release from `main`
 
-## Develop
+Keep generated `plugins/` and `.claude-plugin/marketplace.json` out of ordinary source commits. They hold the most recent release. `npm run build` replaces the entire `plugins/` directory. CI builds and tests source changes even when the committed release stays unchanged.
 
-Validate the marketplace and each plugin after every change. Marketplace validation doesn't check the skills and agents inside the plugin folders:
+1. In GitHub **Settings > Actions > General**, enable **Allow GitHub Actions to create and approve pull requests** if you want automatic PR creation. The workflow never approves or merges a PR.
+2. In **Actions > Agent Kit**, select **Run workflow** on `main`. Select patch, minor or major. The workflow checks the new version, pushes a temporary `release/vX.Y.Z` branch and opens one PR. If repository policy blocks PR creation, use the comparison link in the workflow summary to open it yourself.
+3. Review the generated files together. Merge only while the PR is current with `main`. CI checks the committed packages against a fresh build before tagging the release `vX.Y.Z` on `main`.
 
-```bash
-for path in . plugins/*; do
-  claude plugin validate "$path" --strict || exit 1
-done
-```
+Claude can sync the marketplace after publication. Antigravity and Amp update on request. Each client reports its own active version. Publishing a Git tag does not update every device.
 
-When you change a plugin, raise the `version` in its `plugin.json`, because users get a change only when the version changes.
+## Sources and license
 
-See [evals/README.md](evals/README.md) for the evaluation harness and methodology.
+The workflow draws on [Shape Up](https://basecamp.com/shapeup), [pstack](https://github.com/cursor/plugins/tree/main/pstack), Bryan Cantrill's [Execution in the Kingdom of Agents](https://speakerdeck.com/bcantrill/execution-in-the-kingdom-of-agents-reflections-on-abstraction-and-complexity) and Boris Tane's [Outcome driven development](https://outcomedrivendevelopment.com/). Verification draws on Amp's [proving-changes](https://github.com/ampcode/official-plugins/blob/main/skills/proving-changes/SKILL.md) and Brendan Gregg's benchmarking checklist. Scenario generation draws on [Shreya Shankar and Hamel Husain's guide](https://hamel.dev/blog/posts/evals-faq/what-is-the-best-approach-for-generating-synthetic-data.html) and [course materials](https://github.com/ai-evals-course/evals-skills/tree/main/skills/generate-synthetic-data).
 
-To try local edits, install the plugins from your checkout. Edits apply at the next session start or after `/reload-plugins`:
-
-```bash
-claude plugin marketplace add ./
-claude plugin install plan-and-build@andreimaxim
-```
+The writing skills draw on HumanLayer's `show-me`, Amp's `explaining-code`, Koleman Nix's “How to name things,” and Lauren Tan's `reframe`. `plain-writing` adapts Shreya Shankar's “Five Principles for Generating Readable AI Text in Bulk” and the rules from `docwriter-org/plain-writing-skill`. The MIT [license](LICENSE) covers the original material and adapted writing rules, excluding the article and transcribed figures.

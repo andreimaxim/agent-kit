@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "roles": [
+    {
+      "name": "implementer",
+      "description": "Writes and verifies code and tests for an agreed plan. Use for feature development, bug fixes and refactoring."
+    },
+    {
+      "name": "prover",
+      "description": "Independently verifies changes by running the software under realistic conditions. Use when you need evidence that a change works as expected and preserves existing behavior. Supply the change to verify, the original request, and any agreed acceptance criteria, invariants, measurement conditions, access restrictions or requested artifacts. Returns a verdict for each claim, supporting observations, reproducible failures and verification limits."
+    },
+    {
+      "name": "reviewer",
+      "description": "Independently reviews a plan, design, or code change against the original request and repository. Supply the review target, scope, and any applicable review profile."
+    },
+    {
+      "name": "writer",
+      "description": "Edits a technical plan before approval or writes a review brief from the agreed plan, final diff and verification evidence."
+    }
+  ]
+}

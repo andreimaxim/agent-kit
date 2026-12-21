@@ -1,31 +1,119 @@
-name: CI
-
+name: Agent Kit
 on:
   pull_request:
   push:
-    branches:
-      - main
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      bump:
+        type: choice
+        description: Prepare a release from main
+        options: [patch, minor, major]
+        required: true
 
-permissions: {}
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+permissions:
+  contents: read
 
 jobs:
   check:
-    name: check
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
+    env:
+      DISABLE_AUTOUPDATER: '1'
+      CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - run: npm ci
+      - if: inputs.bump
+        env:
+          BUMP: ${{ inputs.bump }}
+        run: npm version --no-git-tag-version "$BUMP"
+      - run: npm run check
+      - name: Install both packages from a local Git remote
+        run: |
+          curl -fsSL --retry 3 https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.1-5833254750781440/linux-x64/cli_linux_x64.tar.gz -o "$RUNNER_TEMP/agy.tar.gz"
+          echo "30b9f46b8d3574f6b264ea4599d98ef026e32b46e0bcb1605221d8e2796968adf7ab5e5fafefde73719bca5fc3cc481fdc2716061d0463c76961533e3ebcf2c0  $RUNNER_TEMP/agy.tar.gz" | sha512sum -c -
+          tar -xOf "$RUNNER_TEMP/agy.tar.gz" antigravity > "$RUNNER_TEMP/agy"
+          chmod +x "$RUNNER_TEMP/agy"
+          PATH="$RUNNER_TEMP:$PATH" bash src/build/install.test.sh
+      - name: Check committed releases against the build
+        id: release
+        if: ${{ !inputs.bump }}
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          version=$(jq -er .version package.json)
+          previous=$(git show "$BASE:package.json" | jq -r .version)
+          if [[ "$version" == "$previous" ]]; then
+            if git diff --quiet "$BASE" HEAD -- plugins .claude-plugin; then exit 0; fi
+            echo '::error::Generated packages changed without a new Agent Kit version.'
+            exit 1
+          fi
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          git add -A plugins .claude-plugin
+          git diff --cached --exit-code
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+
+  propose:
+    needs: check
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      contents: read
-    env:
-      DISABLE_AUTOUPDATER: "1"
-      CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1"
+      contents: write
+      pull-requests: write
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
-      - run: npm ci
-      - run: mise run ci
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - name: Build the release commit
+        env:
+          BUMP: ${{ inputs.bump }}
+        run: |
+          npm version --no-git-tag-version "$BUMP"
+          npm run build
+          git add -A plugins .claude-plugin package.json package-lock.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Release Agent Kit v$(jq -r .version package.json)"
+      - name: Open a release PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="release/v$(jq -r .version package.json)"
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/$branch"
+          echo "[Review the release]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1)" >> "$GITHUB_STEP_SUMMARY"
+          if ! result=$(gh pr create --head "$branch" --base main --title "$(git log -1 --format=%s)" --body 'Publish the three generated packages together. Merging to main triggers verification and tagging.' 2>&1); then
+            echo "$result"
+            [[ "$result" == *'GitHub Actions is not permitted to create or approve pull requests'* ]] || exit 1
+            echo '::notice::Open the PR from the link in the job summary.'
+          else
+            echo "$result" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  tag:
+    needs: check
+    if: github.event_name == 'push' && needs.check.outputs.tag != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Tag the verified release commit
+        env:
+          TAG: ${{ needs.check.outputs.tag }}
+        run: git push origin "HEAD:refs/tags/$TAG"

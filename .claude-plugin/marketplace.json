@@ -1,30 +1,14 @@
 {
   "name": "andreimaxim",
-  "description": "Claude Code plugins by Andrei Maxim",
+  "description": "Skills and agents for planning, implementing, verifying and reviewing changes, writing and designing evaluations.",
   "owner": {
     "name": "Andrei Maxim",
     "url": "https://github.com/andreimaxim"
   },
   "plugins": [
     {
-      "name": "plan-and-build",
-      "source": "./plugins/plan-and-build",
-      "description": "Shape a raw idea into a bounded plan, then implement it"
-    },
-    {
-      "name": "write-for-people",
-      "source": "./plugins/write-for-people",
-      "description": "Explain code, choose names, and write plain prose for people to read"
-    },
-    {
-      "name": "write-for-models",
-      "source": "./plugins/write-for-models",
-      "description": "Write and revise skills, system prompts, and other model instructions"
-    },
-    {
-      "name": "measure-and-improve",
-      "source": "./plugins/measure-and-improve",
-      "description": "Build evals that find where an AI system falls short and show whether changes help"
+      "name": "agent-kit",
+      "source": "./plugins/claude/agent-kit"
     }
   ]
 }

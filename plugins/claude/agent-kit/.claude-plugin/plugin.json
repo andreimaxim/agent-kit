@@ -1,0 +1,9 @@
+{
+  "name": "agent-kit",
+  "version": "1.0.0",
+  "description": "Skills and agents for planning, implementing, verifying and reviewing changes, writing and designing evaluations.",
+  "author": {
+    "name": "Andrei Maxim",
+    "url": "https://github.com/andreimaxim"
+  }
+}

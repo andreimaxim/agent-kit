@@ -1,6 +1,7 @@
 MIT License
 
 Copyright (c) 2026 Andrei Maxim
+Copyright (c) 2026 Shreya Shankar
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -22,14 +23,10 @@ SOFTWARE.
 
 ---
 
-The license above covers this repository's original material, not the
-third-party material described below.
-
-The original writing rules included in plain-writing are copyright (c) 2026
-Shreya Shankar. Their MIT notice is included in
-plugins/write-for-people/LICENSE.
+The MIT license above covers Agent Kit's original material and the writing
+rules adapted from docwriter-org/plain-writing-skill.
 
 The article text and transcribed figures in plain-writing remain
 attributed to Shreya Shankar. The article's source repository has no license
-file, and the license above does not relicense that material. See
-plugins/write-for-people/README.md for source attribution.
+file, and the license above does not relicense that material. Source: Shreya
+Shankar, “Five Principles for Generating Readable AI Text in Bulk.”
