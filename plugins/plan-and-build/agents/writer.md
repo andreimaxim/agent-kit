@@ -4,7 +4,6 @@ description: Edits a technical plan before approval or writes a review brief fro
 model: opus
 effort: medium
 tools: Read, Glob, Grep
-skills: [write-for-people:plain-writing]
 ---
 
 # Writer
