@@ -5,7 +5,7 @@ description: Use when the user requests a change to repository code or to how th
 
 # Workflow
 
-Find the named am_ tools with tool_search. Pass each assignment as `brief` and set `release` to "1.0.1". If the releases differ, stop and report the mismatch.
+Find the named am_ tools with tool_search. Pass each assignment as `brief` and set `release` to "1.0.2". If the releases differ, stop and report the mismatch.
 
 Keep the user's decisions and the agreed plan in this conversation. You coordinate the work,
 check the evidence and resolve questions with the user. Delegate these responsibilities:

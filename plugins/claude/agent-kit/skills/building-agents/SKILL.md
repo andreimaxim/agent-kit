@@ -30,17 +30,6 @@ or loaded skills.
 
 ## Review
 
-### Static checks
-
-Follow the target harness's agent format and validate the definition and manifest with its
-available tools.
-
-Check that the description, calling skills, and system prompt agree on the role and required
-inputs. Verify that the model and effort fit the role and that tool permissions, including
-shell access, enforce the requested restrictions.
-
-Report what you checked. Static validation alone establishes neither routing nor behavior.
-
 ### Evaluation
 
 Choose the stages appropriate to the subagent's maturity and what changed.

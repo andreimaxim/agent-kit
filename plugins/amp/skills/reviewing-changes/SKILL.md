@@ -5,7 +5,7 @@ description: Reviews code changes with parallel skeptical reviewer perspectives 
 
 # Reviewing changes
 
-Find the named am_ tools with tool_search. Pass each assignment as `brief` and set `release` to "1.0.1". If the releases differ, stop and report the mismatch.
+Find the named am_ tools with tool_search. Pass each assignment as `brief` and set `release` to "1.0.2". If the releases differ, stop and report the mismatch.
 
 ## 1. Define the scope
 
