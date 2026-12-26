@@ -38,16 +38,6 @@ In `SKILL.md`, give each supporting file’s skill-relative path and say when to
 
 ## Review
 
-### Static checks
-
-Follow the target harness's skill format and validate the skill with its available tools.
-Verify that referenced files exist.
-
-Check that the description distinguishes in-scope requests from near misses. Check the body
-against the intended result and constraints, and resolve conflicting or duplicate rules.
-
-Report what you checked. Static validation alone establishes neither activation nor behavior.
-
 ### Evaluation
 
 Choose the stages appropriate to the skill's maturity and what changed.
